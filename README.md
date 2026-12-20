@@ -136,7 +136,7 @@ At Quick depth you get a subset of these. [examples/studybuddy](examples/studybu
 ## How it fits with the rest
 
 - **[specstarter](https://abdullahafaq.github.io/specstarter/)** is a free in-browser tool that turns an idea into a `SPEC.md`. groundwork imports it as the starting brief.
-- **[howtovibe](https://abdullahafaq.github.io/howtovibe/)** is the free course on building with AI the proper way. groundwork is the day-zero step of that method.
+- **[howtovibe](https://howtovibe.iabd.dev/)** is the free course on building with AI the proper way. groundwork is the day-zero step of that method.
 - **[vibepatrol](https://github.com/abdullahafaq/vibepatrol)** is a safety scanner for AI-built apps. The scaffold phase adds it to your CI, and the threat model recommends it.
 
 ## Safety
