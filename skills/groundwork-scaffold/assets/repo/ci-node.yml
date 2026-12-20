@@ -1,0 +1,64 @@
+# CI: install, lint, typecheck, test and build on every pull request, plus a vibepatrol safety scan.
+# Uses npm. For pnpm, add pnpm/action-setup before setup-node and use "pnpm install --frozen-lockfile".
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: lts/*  # current Node.js LTS; match it locally
+          cache: npm
+
+      - name: Install dependencies (exactly as locked)
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint --if-present
+
+      - name: Typecheck
+        run: npm run typecheck --if-present
+
+      - name: Test
+        run: npm run test --if-present
+
+      - name: Build
+        run: npm run build --if-present
+
+  vibepatrol:
+    name: Safety scan (vibepatrol)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: lts/*  # current Node.js LTS; match it locally
+
+      # Fails the job on any high or critical finding.
+      # Run "npx vibepatrol explain <RULE_ID>" locally to see how to fix one.
+      - name: Scan for leaked keys and unsafe config
+        run: npx --yes vibepatrol@latest --fail-on high

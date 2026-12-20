@@ -5,31 +5,67 @@
 //
 //   npm run validate        (or: node scripts/validate.mjs)
 //
-// It checks five things and exits with code 1 if any of them fail:
+// It checks these things and exits with code 1 if any of them fail:
 //   1. Plugin manifests: plugin.json, marketplace.json and package.json parse,
 //      have the fields Claude Code needs, and agree on name and version.
-//   2. Skills: every skills/<folder>/SKILL.md has frontmatter whose `name`
-//      matches the folder and whose `description` says when to use it
-//      (1024 characters at most).
-//   3. Paths: every templates/... or reference/... path a skill or doc
-//      mentions really exists.
-//   4. Writing style: no em dashes in any text file (house rule).
-//   5. Links: every relative link and image in a Markdown file resolves,
+//   2. Skills: every skills/<folder>/SKILL.md follows the agentskills.io rules
+//      (name, description, allowed fields), stays short, and every assets/,
+//      references/ or scripts/ file it mentions exists inside the skill folder.
+//   3. Shared copies: the files copied into each skill match shared/ (run
+//      `npm run sync` to fix).
+//   4. Lean templates: output templates carry no guidance comments and stay
+//      within their target length.
+//   5. Writing style: no em or en dashes anywhere, no emoji in skills, shared
+//      files and examples, and no ${CLAUDE_PLUGIN_ROOT} anywhere.
+//   6. Secrets: nothing that looks like a real key or token.
+//   7. Links: every relative link and image in a Markdown file resolves,
 //      including #heading anchors.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkSync } from './sync-skills.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const EM_DASH = '\u2014';
+const EN_DASH = '\u2013';
 const MAX_DESCRIPTION = 1024;
 const MAX_NAME = 64;
-const SKILL_LINE_WARNING = 500;
+const SKILL_LINE_LIMIT = 500;
+const SKILL_LINE_TARGET = 120;
+const SKILL_FIELDS = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
+// Built from pieces so this file does not trip its own check.
+const PLUGIN_ROOT_VAR = '${' + 'CLAUDE_PLUGIN_ROOT}';
+
+// Output templates must stay lean: no guidance comments, and a length ceiling.
+const TEMPLATE_LINE_LIMITS = {
+  'AGENTS.md': 60,
+  'PRD.md': 90,
+  'DESIGN.md': 100,
+  'ARCHITECTURE.md': 120,
+  'ADR.md': 40,
+  'THREAT-MODEL.md': 110,
+  'INFRA.md': 120,
+  'ROADMAP.md': 100,
+  'HANDBOOK.md': 70,
+  'FOLDER-AGENTS.md': 40,
+  'PLAYBOOK.md': 40,
+};
+
+const SECRET_PATTERNS = [
+  [/sk-(?:ant-|proj-)?[A-Za-z0-9_-]{24,}/, 'looks like an API key (sk-...)'],
+  [/\bAKIA[0-9A-Z]{16}\b/, 'looks like an AWS access key'],
+  [/\bgh[pousr]_[A-Za-z0-9]{30,}\b/, 'looks like a GitHub token'],
+  [/\bxox[abprs]-[A-Za-z0-9-]{10,}/, 'looks like a Slack token'],
+  [/-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----/, 'contains a private key block'],
+  [/\beyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}/, 'looks like a JWT'],
+  [/(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?):\/\/[^\s:@/]+:(?!\{\{|<|\$|password|changeme|example|xxxx|\.\.\.)[^\s@/]{6,}@/i, 'connection string with a password'],
+];
 
 // Folders whose Markdown links point into the user's future project, not this
 // repo, so their links can't be checked here.
-const LINK_CHECK_SKIPPED_DIRS = ['templates'];
+const LINK_CHECK_SKIPPED = (file) =>
+  file.startsWith('shared/templates/') || /^skills\/[^/]+\/assets\//.test(file);
 // A file can opt out of the link check with this comment anywhere in it.
 const LINK_IGNORE_MARKER = '<!-- validate:ignore-links -->';
 
@@ -358,8 +394,24 @@ function checkManifests() {
 }
 
 // ---------------------------------------------------------------------------
-// Check 2: skills
+// Check 2: skills (agentskills.io rules)
 // ---------------------------------------------------------------------------
+
+/** Relative files a SKILL.md points at: assets/..., references/..., scripts/... and sibling skills. */
+function mentionedSkillFiles(text) {
+  const found = [];
+  const lines = text.split(/\r?\n/);
+  lines.forEach((line, index) => {
+    for (const match of line.matchAll(/(?<![A-Za-z0-9_./-])((?:assets|references|scripts)\/[A-Za-z0-9_./-]*|\.\.\/[a-z0-9-]+\/SKILL\.md)/g)) {
+      const next = line[match.index + match[0].length] ?? '';
+      if ('<{*$'.includes(next) && next !== '') continue; // a placeholder like assets/<name>
+      let path = match[1].replace(/[.]+$/, '');
+      if (/[-_]$/.test(path)) continue; // a prefix like assets/repo/gitignore-<stack>
+      found.push({ path, line: index + 1 });
+    }
+  });
+  return found;
+}
 
 function checkSkills() {
   const section = new Section('Skills');
@@ -374,6 +426,7 @@ function checkSkills() {
     .map((entry) => entry.name)
     .sort();
   const names = [];
+  let mentioned = 0;
 
   for (const folder of folders) {
     const relPath = `skills/${folder}/SKILL.md`;
@@ -394,32 +447,48 @@ function checkSkills() {
     }
 
     for (const problem of parsed.problems) section.error(relPath, problem.line, problem.message);
+    for (const key of Object.keys(parsed.data)) {
+      if (!SKILL_FIELDS.has(key)) section.error(relPath, 1, `unknown frontmatter field "${key}" (allowed: ${[...SKILL_FIELDS].join(', ')})`);
+    }
 
     const { name, description } = parsed.data;
     if (!name) {
       section.error(relPath, 1, 'frontmatter needs a "name"');
     } else {
       if (name !== folder) section.error(relPath, 1, `name "${name}" must match its folder "${folder}"`);
-      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) {
-        section.error(relPath, 1, `name "${name}" should be lowercase letters, numbers and single hyphens`);
-      }
-      if (name.length > MAX_NAME) section.error(relPath, 1, `name is ${name.length} characters (max ${MAX_NAME})`);
+      if (name.length < 1 || name.length > MAX_NAME) section.error(relPath, 1, `name is ${name.length} characters (1 to ${MAX_NAME})`);
+      if (!/^[a-z0-9-]+$/.test(name)) section.error(relPath, 1, `name "${name}" may only use lowercase letters, numbers and hyphens`);
+      if (name.startsWith('-') || name.endsWith('-')) section.error(relPath, 1, `name "${name}" must not start or end with a hyphen`);
+      if (name.includes('--')) section.error(relPath, 1, `name "${name}" must not contain consecutive hyphens`);
     }
 
     if (!description) {
       section.error(relPath, 1, 'frontmatter needs a "description"');
     } else {
       if (description.length > MAX_DESCRIPTION) {
-        section.error(relPath, 1, `description is ${description.length} characters (max ${MAX_DESCRIPTION})`);
+        section.error(relPath, 1, `description is ${description.length} characters (1 to ${MAX_DESCRIPTION})`);
       }
       if (!/\bwhen\b/i.test(description)) {
         section.error(relPath, 1, 'description should say when to use the skill (for example "Use when ...")');
       }
     }
 
-    const lineCount = text.split(/\r?\n/).length;
-    if (lineCount > SKILL_LINE_WARNING) {
-      section.warn(relPath, null, `is ${lineCount} lines; skills read best under ${SKILL_LINE_WARNING}`);
+    const lineCount = text.replace(/\n+$/, '').split(/\r?\n/).length;
+    if (lineCount > SKILL_LINE_LIMIT) {
+      section.error(relPath, null, `is ${lineCount} lines; the limit is ${SKILL_LINE_LIMIT}`);
+    } else if (lineCount > SKILL_LINE_TARGET) {
+      section.warn(relPath, null, `is ${lineCount} lines; move detail into references/ (target ${SKILL_LINE_TARGET})`);
+    }
+
+    // Every file the skill points at must exist inside the skill folder.
+    for (const { path, line } of mentionedSkillFiles(text)) {
+      mentioned += 1;
+      const target = resolve(ROOT, 'skills', folder, path);
+      if (!existsSync(target)) {
+        section.error(relPath, line, `mentions ${path}, which does not exist`);
+      } else if (path.endsWith('/') && !isDirectory(target)) {
+        section.error(relPath, line, `mentions ${path} as a folder, but it is a file`);
+      }
     }
   }
 
@@ -443,56 +512,52 @@ function checkSkills() {
     }
   }
 
-  section.summary = `${names.length} skill${names.length === 1 ? '' : 's'}`;
+  section.summary = `${names.length} skill${names.length === 1 ? '' : 's'}, ${mentioned} file mention${mentioned === 1 ? '' : 's'} checked`;
   return { section, names };
 }
 
 // ---------------------------------------------------------------------------
-// Check 3: templates/ and reference/ paths mentioned in skills and docs
+// Check 3: shared copies are in sync
 // ---------------------------------------------------------------------------
 
-function checkReferencedPaths(files) {
-  const section = new Section('Template paths');
-  const sources = files.filter(
-    (file) => file.endsWith('.md') && (file.startsWith('skills/') || file.startsWith('docs/') || file === 'README.md' || file === 'CONTRIBUTING.md'),
-  );
-  const pattern = /(?<![A-Za-z0-9_.-])((?:templates|reference)\/[A-Za-z0-9_./-]*)/g;
-  const checked = new Set();
-
-  for (const file of sources) {
-    const lines = read(file).split(/\r?\n/);
-    lines.forEach((line, index) => {
-      for (const match of line.matchAll(pattern)) {
-        const next = line[match.index + match[0].length] ?? '';
-        // `templates/<name>.md`, `templates/{{x}}`, `templates/*` are placeholders, not paths.
-        if ('<{*$['.includes(next) && next !== '') continue;
-        let path = match[1].replace(/[.]+$/, '');
-        if (/[-_]$/.test(path)) continue; // a prefix like templates/repo/gitignore-<stack>
-        const wantsDir = path.endsWith('/');
-        path = path.replace(/\/+$/, '');
-        if (!path.includes('/')) {
-          // Just "templates/" or "reference/": the folder itself must exist.
-          if (!isDirectory(join(ROOT, path))) section.error(file, index + 1, `${path}/ does not exist`);
-          continue;
-        }
-        checked.add(path);
-        const abs = join(ROOT, path);
-        if (!existsSync(abs)) {
-          section.error(file, index + 1, `mentions ${path}${wantsDir ? '/' : ''}, which does not exist`);
-        } else if (wantsDir && !isDirectory(abs)) {
-          section.error(file, index + 1, `mentions ${path}/ as a folder, but it is a file`);
-        }
-      }
-    });
-  }
-
-  section.summary = `${checked.size} path${checked.size === 1 ? '' : 's'} checked`;
+function checkSharedCopies() {
+  const section = new Section('Shared copies');
+  const { problems, copies } = checkSync();
+  for (const problem of problems) section.error(problem.dest, null, `${problem.message}. Run: npm run sync`);
+  section.summary = `${copies} copies match shared/`;
   return section;
 }
 
 // ---------------------------------------------------------------------------
-// Check 4: writing style (no em dashes)
+// Check 4: lean templates
 // ---------------------------------------------------------------------------
+
+function checkTemplates(files) {
+  const section = new Section('Lean templates');
+  const templates = files.filter((file) => /^shared\/templates\/[^/]+\.md$/.test(file));
+  for (const file of templates) {
+    const text = read(file);
+    const lines = text.replace(/\n+$/, '').split(/\r?\n/);
+    const comment = lines.findIndex((line) => line.includes('<!--'));
+    if (comment !== -1) {
+      section.error(file, comment + 1, 'has an HTML comment: guidance belongs in the skill, not in the output template');
+    }
+    const limit = TEMPLATE_LINE_LIMITS[file.split('/').pop()];
+    if (limit && lines.length > limit) {
+      section.error(file, null, `is ${lines.length} lines; the limit is ${limit}`);
+    }
+  }
+  section.summary = `${templates.length} templates, no guidance comments`;
+  return section;
+}
+
+// ---------------------------------------------------------------------------
+// Check 5: writing style
+// ---------------------------------------------------------------------------
+
+const EMOJI = /\p{Extended_Pictographic}/u;
+const EMOJI_CHECKED = (file) => /^(skills|shared|examples)\//.test(file);
+const PLUGIN_ROOT_ALLOWED = new Set(['scripts/validate.mjs', 'CHANGELOG.md']);
 
 function checkStyle(files) {
   const section = new Section('Writing style');
@@ -502,19 +567,46 @@ function checkStyle(files) {
     scanned += 1;
     const lines = read(file).split(/\r?\n/);
     lines.forEach((line, index) => {
-      const column = line.indexOf(EM_DASH);
-      if (column !== -1) {
-        section.error(file, index + 1, `em dash at column ${column + 1}: use a colon, comma, full stop or brackets`);
+      for (const [dash, label] of [[EM_DASH, 'em dash'], [EN_DASH, 'en dash']]) {
+        const column = line.indexOf(dash);
+        if (column !== -1) {
+          section.error(file, index + 1, `${label} at column ${column + 1}: use a colon, comma, full stop, brackets or the word "to"`);
+        }
+      }
+      if (EMOJI_CHECKED(file) && EMOJI.test(line)) section.error(file, index + 1, 'contains an emoji');
+      if (!PLUGIN_ROOT_ALLOWED.has(file) && line.includes(PLUGIN_ROOT_VAR)) {
+        section.error(file, index + 1, `uses ${PLUGIN_ROOT_VAR}: skills must be self-contained and use relative paths`);
       }
     });
   }
-  section.summary = `no em dashes in ${scanned} file${scanned === 1 ? '' : 's'}`;
-  if (section.errors.length) section.summary = `${scanned} files scanned`;
+  section.summary = `${scanned} file${scanned === 1 ? '' : 's'} scanned`;
   return section;
 }
 
 // ---------------------------------------------------------------------------
-// Check 5: relative links in Markdown
+// Check 6: secret-shaped strings
+// ---------------------------------------------------------------------------
+
+function checkSecrets(files) {
+  const section = new Section('Secrets');
+  let scanned = 0;
+  for (const file of files) {
+    if (!isTextFile(file)) continue;
+    scanned += 1;
+    read(file)
+      .split(/\r?\n/)
+      .forEach((line, index) => {
+        for (const [pattern, label] of SECRET_PATTERNS) {
+          if (pattern.test(line)) section.error(file, index + 1, `${label}. Remove it, or replace it with an obvious placeholder`);
+        }
+      });
+  }
+  section.summary = `no key-shaped strings in ${scanned} files`;
+  return section;
+}
+
+// ---------------------------------------------------------------------------
+// Check 7: relative links in Markdown
 // ---------------------------------------------------------------------------
 
 function extractLinks(lines) {
@@ -536,7 +628,7 @@ function checkLinks(files) {
   const section = new Section('Links');
   let count = 0;
   const markdown = files.filter(
-    (file) => file.endsWith('.md') && !LINK_CHECK_SKIPPED_DIRS.some((dir) => file.startsWith(`${dir}/`)),
+    (file) => file.endsWith('.md') && !LINK_CHECK_SKIPPED(file),
   );
 
   for (const file of markdown) {
@@ -597,8 +689,10 @@ function main() {
   const sections = [
     checkManifests(),
     checkSkills().section,
-    checkReferencedPaths(files),
+    checkSharedCopies(),
+    checkTemplates(files),
     checkStyle(files),
+    checkSecrets(files),
     checkLinks(files),
   ];
   sections.forEach(printSection);

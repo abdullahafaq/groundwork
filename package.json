@@ -1,16 +1,33 @@
 {
   "name": "groundwork",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Start your project the way a senior engineer would. A Claude Code plugin (Agent Skills) for day-zero project setup.",
+  "description": "Start any software project the way a senior engineer would. Agent Skills for day-zero project setup that install in Claude Code, Codex, Copilot CLI, Gemini CLI, Grok Build, Antigravity, OpenCode and more.",
   "license": "MIT",
   "author": "Abdullah Afaq (https://github.com/abdullahafaq)",
   "homepage": "https://github.com/abdullahafaq/groundwork",
-  "repository": { "type": "git", "url": "git+https://github.com/abdullahafaq/groundwork.git" },
-  "bugs": { "url": "https://github.com/abdullahafaq/groundwork/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdullahafaq/groundwork.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abdullahafaq/groundwork/issues"
+  },
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "validate": "node scripts/validate.mjs"
-  }
+    "validate": "node scripts/validate.mjs",
+    "sync": "node scripts/sync-skills.mjs",
+    "sync:check": "node scripts/sync-skills.mjs --check"
+  },
+  "keywords": [
+    "agent-skills",
+    "project-setup",
+    "prd",
+    "architecture",
+    "roadmap",
+    "agents-md"
+  ]
 }

@@ -44,7 +44,7 @@ body:
     id: agent
     attributes:
       label: Agent and version
-      placeholder: e.g. Claude Code 2.1.x (`claude --version`), Codex, Cursor
+      placeholder: e.g. Claude Code, Codex, Gemini CLI, Copilot CLI, Grok Build (with version)
   - type: input
     id: version
     attributes:

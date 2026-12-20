@@ -2,13 +2,13 @@
   "name": "groundwork",
   "owner": { "name": "Abdullah Afaq", "url": "https://github.com/abdullahafaq" },
   "metadata": {
-    "description": "Day-zero project setup for Claude Code: plan, design and secure your project before you build it."
+    "description": "Day-zero project setup for coding agents: plan, design and secure a project before building it."
   },
   "plugins": [
     {
       "name": "groundwork",
       "source": "./",
-      "description": "Run /groundwork and it interviews you in plain English, then writes a PRD, design doc, architecture with ADRs, threat model, infra plan and roadmap, sets up the repo and leaves an AGENTS.md so every future AI session sticks to the plan."
+      "description": "Ten skills that take an idea to a brief, design, stack decision, threat model, infra plan, roadmap and a healthy repo, with an AGENTS.md so every later session follows the plan."
     }
   ]
 }

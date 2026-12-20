@@ -16,11 +16,15 @@ No, on purpose. It stops at a healthy, runnable skeleton (it installs, lints, te
 
 ### I don't know what a PRD, an ADR or a threat model is. Can I still use it?
 
-Yes, that's the point. At the **Beginner** explain level every term is explained in a few words the first time it comes up, each step starts with one sentence on why it matters, and every document has short "Why pros do this" notes. There's also a [glossary](../reference/glossary.md).
+Yes, that's the point. At the **Beginner** explain level every term is explained in a few words the first time it comes up, each step starts with one sentence on why it matters, and every document has short "Why pros do this" notes. There's also a [glossary](../shared/reference/glossary.md).
 
 ### What if I don't know the answer to a question?
 
 Say "I don't know" or "default". Every question comes with a recommended option and a reason, and groundwork takes it, says so, and writes it down under "Assumptions to check" so you can revisit it later.
+
+### Does it work with specstarter?
+
+Yes. If a specstarter `SPEC.md` is in the folder, the brief phase imports it instead of asking the same questions again.
 
 ### How long does it take?
 
@@ -46,7 +50,7 @@ Just say so. groundwork updates every document the change affects, sets them bac
 
 ### Which stacks does it know?
 
-It has defaults for web apps, static sites, APIs, mobile apps, CLIs, AI apps, browser extensions, data notebooks and games, in [`reference/stack-defaults.md`](../reference/stack-defaults.md). They're deliberately "boring": proven tools with good docs and free tiers. If you want something else, say so and it will use it and write the trade-offs down honestly. Teams can change the defaults: see [Customising](CUSTOMISING.md).
+It has defaults for web apps, static sites, APIs, mobile apps, CLIs, AI apps, browser extensions, data notebooks and games, in `shared/reference/stack-defaults.md`. They're deliberately "boring": proven tools with good docs and free tiers. If you want something else, say so and it will use it and write the trade-offs down honestly. Teams can change the defaults: see [Customising](CUSTOMISING.md).
 
 ### Can I see an example first?
 
@@ -68,13 +72,13 @@ groundwork itself has no server and sends nothing anywhere. Your conversation go
 
 ### What does it cost?
 
-groundwork is free and MIT licensed. It runs inside your agent, so it uses your normal Claude Code (or other agent) usage. The infra phase also estimates what your *project* will cost to host at 0, 100 and 10,000 users, and plans spend caps and billing alerts for every paid service (the roadmap makes setting them up an M0 task) so a surprise bill can't happen quietly.
+groundwork is free and MIT licensed. It runs inside your agent, so it uses your normal agent usage. The infra phase also estimates what your *project* will cost to host at 0, 100 and 10,000 users, and plans spend caps and billing alerts for every paid service (the roadmap makes setting them up an M0 task) so a surprise bill can't happen quietly.
 
 ## Other agents
 
-### Does it only work with Claude Code?
+### Which agents does it work in?
 
-It's packaged as a Claude Code plugin, but the skills use the open Agent Skills format and the templates are plain Markdown. It works with Codex, and with any agent that can read a file and follow it. See [Other agents](OTHER-AGENTS.md).
+Claude Code, Codex, GitHub Copilot CLI, Gemini CLI, Grok Build, Antigravity and OpenCode, plus about 78 more through `npx skills add abdullahafaq/groundwork`. The skills use the open Agent Skills format. See [Install](INSTALL.md) for each route and which have been checked.
 
 ### What's the `AGENTS.md` it writes?
 

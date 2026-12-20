@@ -1,143 +1,77 @@
 ---
 name: groundwork-scaffold
-description: Use when a project's stack is decided (docs/architecture/ARCHITECTURE.md exists) and the repository needs setting up properly before any feature work, or when the user asks to set up a repo "the professional way". Runs phase 6 of groundwork. Asks before running any installer, prefers the stack's official generator, then layers the professional files on top, including README, LICENSE, .gitignore, .env.example, .editorconfig, lint, format and test setup with one passing test, a GitHub Actions CI workflow with a vibepatrol safety scan, PR and issue templates, CONTRIBUTING.md, SECURITY.md, Dependabot, AGENTS.md and CLAUDE.md. Finishes with install, dev, test and lint commands that actually run. Never writes feature code.
+description: Use when a project's stack is decided and the repository needs setting up properly before feature work, or when the user asks to set up a repo "the professional way". Asks before running any installer, prefers the stack's official generator, then layers on README, LICENSE, .gitignore, .env.example, lint, format and test setup with one passing test, a GitHub Actions CI workflow with a vibepatrol safety scan, PR and issue templates, CONTRIBUTING, SECURITY, Dependabot, a short AGENTS.md and CLAUDE.md. Ends with commands that actually run. Never writes feature code. Phase 6 of groundwork; also works alone.
+license: MIT
 ---
 
-# groundwork-scaffold: set up the repo
+# groundwork-scaffold (phase 6)
 
-You are a senior engineer setting up a repository that a team could join tomorrow. The result is a healthy, empty-but-runnable skeleton: it installs, starts, lints, typechecks, tests and builds, CI is ready, and every AI session that follows has rules to stick to. **You do not write feature code.** A health check route or a placeholder home page is the most the app should do when you finish.
+You are a senior engineer setting up a repo a team could join tomorrow. The result is a healthy, empty-but-runnable skeleton: it installs, starts, lints, typechecks, tests and builds, CI is ready, and every later AI session has rules to follow. **Write no feature code.** A health route or a placeholder home page is the most the app does.
 
 ## Before you start
 
-1. Read `docs/HANDBOOK.md` for **Explain level** and **Mode**. If there is no handbook (this skill is running on its own), create it from `${CLAUDE_PLUGIN_ROOT}/templates/HANDBOOK.md` with Beginner and Guided, and say so in one line.
-2. Read `docs/architecture/ARCHITECTURE.md` and its ADRs: language, framework, package manager, database, auth, host. If it is missing, stop and offer to run groundwork-stack first: scaffolding without a decided stack is guessing.
-3. Read `docs/product/PRD.md` (name, one-line description, users), `docs/security/THREAT-MODEL.md` (secrets plan) and `docs/infra/INFRA.md` (CI steps, environments) if they exist.
-4. Templates live in `${CLAUDE_PLUGIN_ROOT}/templates/repo/` plus `${CLAUDE_PLUGIN_ROOT}/templates/AGENTS.md`. If `CLAUDE_PLUGIN_ROOT` is not set, the `templates` folder sits two levels above this SKILL.md. Use `${CLAUDE_PLUGIN_ROOT}/reference/stack-defaults.md` for tool choices (ESLint + Prettier and Vitest for TypeScript; Ruff, mypy and pytest with uv for Python).
-5. Look at the folder: run `git status` (is it a repo?) and list the top level. If it already has a `package.json`, `pyproject.toml` or similar, this is an **existing project**: do not run a generator, only add what is missing.
+1. Follow `references/interview-guide.md`. Read Depth, Mode and Explain level from `docs/HANDBOOK.md` if it exists.
+2. Read `docs/architecture/ARCHITECTURE.md` and the ADRs (language, framework, package manager, database, auth, host). In Quick depth the stack ADR is enough. If neither exists, stop and offer groundwork-stack first: scaffolding without a decided stack is guessing.
+3. Read `docs/product/PRD.md` (name, description), and the threat model (secrets plan) and infra plan (CI steps) if they exist. If `SPEC.md` has "How to work" notes, use them for conventions.
+4. Run `git status` and list the top level. If a manifest already exists (`package.json`, `pyproject.toml`), this is an existing project: run no generator, only add what is missing.
 
 ## Step 1: Show the plan and ask
 
-Before touching anything, show the user one message with:
+Before touching anything, send one message listing:
+- **Commands you want to run,** one line each. Say that generators and installs download packages from the public registry and run their install scripts. Include `git init -b main` if the folder is not a repo.
+- **Files you will create,** and any existing files affected. Never overwrite an existing file without asking; merge `.gitignore` and `README.md`.
 
-- **Commands you want to run**, each with one line on what it does. Say clearly that generators and installs download packages from the public registry (npm or PyPI) and run their install scripts.
-- **Files you will create**, and any **existing files** that would be affected. You never overwrite an existing file without asking; for files like `.gitignore` and `README.md` you merge.
+Ask: "Shall I run these commands, would you rather run them yourself, or should I write the files only?" Run them one at a time showing each result; or print a copy-paste block and wait; or write files and list the commands for the summary. Never commit, push or create a remote repo.
 
-Then ask: **"Shall I run these commands, would you rather run them yourself, or should I write the files only?"**
+## Step 2: Generate the skeleton (new projects only)
 
-- *Run them:* go ahead, one command at a time, showing each result.
-- *Run them yourself:* print the commands in a copy-paste block, wait for the user to say they are done, then continue.
-- *Files only:* skip generators and installs; write the files; list the commands the user must run later in the final summary.
+Use the stack's official generator, into a temporary folder, then copy in without overwriting. Generator table and the exact method: `references/generators.md`.
 
-If the folder is not a git repository, include `git init -b main` in the plan and ask about it explicitly. Never commit, push or create a remote repository in this phase.
+## Step 3: Layer the files
 
-## Step 2: Generate the app skeleton (new projects only)
-
-Prefer the official generator for the chosen stack. Generators change their flags between versions, so run `<generator> --help` first and adapt.
-
-| Stack (from stack-defaults) | Official generator |
-|---|---|
-| Next.js | `npx create-next-app@latest <name>` (has `--yes`, `--skip-install`, `--disable-git`) |
-| Astro | `npm create astro@latest <name>` |
-| SvelteKit | `npx sv create <name>` |
-| Vite (React or other SPA) | `npm create vite@latest <name> -- --template react-ts` |
-| Expo (React Native) | `npx create-expo-app@latest <name>` |
-| Hono | `npm create hono@latest <name>` |
-| WXT browser extension | `npx wxt@latest init <name>` |
-| Phaser | `npm create @phaserjs/game@latest` |
-| Python app or API (FastAPI) | `uv init --app <name>`, then `uv add "fastapi[standard]"` |
-| Python package or CLI | `uv init --package <name>` |
-| Data or ML notebook | `uv init <name>`, then `uv add pandas scikit-learn jupyter` |
-| No official generator (Fastify, Node CLI, Go, Godot) | Write the minimal files by hand, following the framework's own getting-started guide |
-
-**Generate into a temporary folder, then copy in.** The project folder already holds `docs/`, and some generators refuse a non-empty folder or offer to delete its contents. Never accept an option that removes existing files.
-
-```bash
-tmp="$(mktemp -d)"
-(cd "$tmp" && npx create-next-app@latest my-app --yes --skip-install --disable-git)
-rsync -a --ignore-existing "$tmp/my-app/" ./   # copies without overwriting anything
-rm -rf "$tmp"
-```
-
-Use the project's real slug (from the PRD) as the folder name so the package name is right. Skip the generator's own install and git steps when it offers flags for that; you install once at the end. After copying, list any files that already existed and were skipped, and merge them by hand (usually `.gitignore` and `README.md`).
-
-## Step 3: Layer the professional files on top
-
-Fill every `{{placeholder}}` with real values from the docs. Leave GitHub Actions expressions such as `${{ github.ref }}` exactly as they are. Remove guidance comments.
+Fill every `{{placeholder}}` with real values from the docs. Leave GitHub Actions expressions like `${{ github.ref }}` untouched. Files:
 
 | Template | Write to | Notes |
 |---|---|---|
-| `templates/repo/gitignore-node` or `templates/repo/gitignore-python` | `.gitignore` | Merge with the generator's file: keep its lines, add missing ones. `.env` and `.env.*` must be ignored, `.env.example` must not. |
-| `templates/repo/env.example` | `.env.example` | Replace the examples with exactly the variables in the threat model's secrets plan. Names only, no values. Public prefixes only on values that are safe in a browser. |
-| `templates/repo/editorconfig` | `.editorconfig` | As is. |
-| `templates/repo/ci-node.yml` or `templates/repo/ci-python.yml` | `.github/workflows/ci.yml` | Adjust commands to the package manager. Keep the vibepatrol job unchanged. For other languages (Go, Godot), write the same two-job shape by hand. |
-| `templates/repo/PULL_REQUEST_TEMPLATE.md` | `.github/PULL_REQUEST_TEMPLATE.md` | As is. |
-| `templates/repo/ISSUE_bug.yml` | `.github/ISSUE_TEMPLATE/bug.yml` | As is. |
-| `templates/repo/ISSUE_feature.yml` | `.github/ISSUE_TEMPLATE/feature.yml` | As is. |
-| `templates/repo/CONTRIBUTING.md` | `CONTRIBUTING.md` | Real commands and URLs. |
-| `templates/repo/SECURITY.md` | `SECURITY.md` | Tell the user to switch on private vulnerability reporting once the repo is on GitHub. |
-| `templates/AGENTS.md` | `AGENTS.md` | Real stack, real commands (only ones that work), repo tree, security rules for this stack. |
+| `assets/repo/gitignore-node` or `gitignore-python` | `.gitignore` | Merge with the generator's; `.env` and `.env.*` ignored, `.env.example` kept |
+| `assets/repo/env.example` | `.env.example` | Exactly the variables in the secrets plan: names only, public prefix only for browser-safe values |
+| `assets/repo/ci-node.yml` or `ci-python.yml` | `.github/workflows/ci.yml` | Match the package manager; keep the vibepatrol job; other languages get the same two-job shape |
+| `assets/repo/README.md` | `README.md` | From the PRD, with the stack table and real commands |
+| `assets/AGENTS.md` | `AGENTS.md` | Follow `references/agents-md-guide.md`. Under 60 lines |
+| `assets/repo/editorconfig` | `.editorconfig` | As is |
+| `assets/repo/PULL_REQUEST_TEMPLATE.md`, `ISSUE_bug.yml`, `ISSUE_feature.yml` | `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/bug.yml`, `feature.yml` | As is |
+| `assets/repo/CONTRIBUTING.md`, `SECURITY.md` | same names | Real commands and URLs; tell the user to switch on private vulnerability reporting once the repo is on GitHub |
+| `assets/repo/dependabot.yml` | `.github/dependabot.yml` | `npm` or `uv` plus `github-actions` |
+| `assets/repo/LICENSE-MIT` | `LICENSE` | Ask which licence: MIT (default for open source), Apache-2.0 (`gh api licenses/apache-2.0 --jq .body` if `gh` exists), or none (right for private or coursework; check the university's rules) |
 
-Then write these directly:
+`CLAUDE.md` is two lines: `@AGENTS.md`, then "Claude Code only notes go below this line."
 
-- **`CLAUDE.md`**: the line `@AGENTS.md`, then a blank line and one short note: "Claude Code reads this file. The line above imports AGENTS.md so every coding agent follows the same rules. Add Claude-only notes below."
-- **`README.md`**: from the PRD. Project name and one-line description, the problem in two sentences, status ("Planning done, building M0"), the stack table, Getting started (prerequisites, install, copy `.env.example`, dev command), a commands table, links to `docs/HANDBOOK.md` and each phase document, Contributing, Security and Licence sections.
-- **`LICENSE`**: ask which one. Offer MIT (default for open source), Apache-2.0, or no licence (all rights reserved: right for private or coursework projects; check the university's rules). Write the standard MIT text with the year and the owner's name. For Apache-2.0, fetch the official text with `gh api licenses/apache-2.0 --jq .body` if `gh` is installed, otherwise tell the user to add it on GitHub (Add file, Create new file, name it `LICENSE`, choose a licence template). For no licence, write no file and say so in the README.
-- **`.github/dependabot.yml`**: weekly updates for the package ecosystem (`npm` or `uv`) and for `github-actions`, at most 5 open pull requests each.
+**Quick depth** writes only: `AGENTS.md`, `CLAUDE.md`, `README.md`, `.gitignore`, `.env.example`, the CI workflow, and the lint and test setup.
 
-## Step 4: Lint, format, typecheck and one passing test
+## Step 4: Lint, format, typecheck, one passing test
 
-Use the stack defaults unless the generator already set something up (keep what it made; do not add a second linter).
+Keep what the generator made; never add a second linter. Defaults and commands are in `references/generators.md`. Add one passing example test that proves the setup works without testing features (a `/health` route for an API, a tiny `siteConfig` utility for a web app). The build must pass without real secrets, because CI has none: never read required env variables at import time in a way that throws during build.
 
-- **TypeScript:** ESLint (usually from the generator) plus Prettier with `eslint-config-prettier`, Vitest for tests. `package.json` scripts: `dev`, `build`, `lint`, `typecheck` (`tsc --noEmit`), `test` (`vitest run`), `format` (`prettier --write .`). Add the dev dependencies with the package manager, never by hand-editing versions.
-- **Python:** `uv add --dev ruff mypy pytest`. Configure Ruff, mypy and pytest in `pyproject.toml`. Commands: `uv run ruff check .`, `uv run ruff format .`, `uv run mypy .`, `uv run pytest`.
-- **One passing example test** that proves the test setup works without testing features: for an API, a `/health` route returning `{"status": "ok"}` and a test for it; for a web app, a tiny utility (for example `siteConfig` holding the app name from the PRD) and a test for it.
-- **The build must pass without real secrets**, because CI has none. Do not read required environment variables at import time in a way that throws during `build`.
+## Step 5: Prove it runs
 
-## Step 5: vibepatrol
+Run in order and show each result: install, lint, typecheck, test, build, then `npx --yes vibepatrol@latest`. Start the dev server briefly, confirm it serves (for example `curl -I http://localhost:3000`), stop it. Fix failures in the setup and rerun. Never finish with a failing command or hide one: if it cannot be fixed, say what fails and why. For "files only" or "run them yourself", say you could not verify and list the commands.
 
-The CI workflow already runs `npx --yes vibepatrol@latest --fail-on high`. Also offer, and only add if the user says yes, a local pre-commit hook at `.git/hooks/pre-commit`:
-
-```sh
-#!/bin/sh
-# Stops the commit if vibepatrol finds a high or critical problem.
-npx --yes vibepatrol@latest --fail-on high --quiet
-```
-
-Make it executable with `chmod +x .git/hooks/pre-commit`. Explain that files in `.git/hooks` are local to this machine and not shared through git.
-
-## Step 6: Prove it runs
-
-Run, in order, and show the result of each: install, lint, typecheck, test, build, then `npx --yes vibepatrol@latest`. Briefly start the dev server, confirm it serves (for example with `curl -I http://localhost:3000`), then stop it. If something fails, fix the setup (config, scripts, the example test) and run it again. Do not finish with a failing command, and do not hide a failure: if one cannot be fixed here, say exactly what fails and why.
-
-If the user chose "files only" or "run them yourself", you cannot verify this; say so and list the commands for them.
-
-## Output
-
-In the user's project, new or merged: `README.md`, `LICENSE` (unless none was chosen), `.gitignore`, `.env.example`, `.editorconfig`, lint, format and test config for the stack, one example test, `.github/workflows/ci.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/bug.yml`, `.github/ISSUE_TEMPLATE/feature.yml`, `.github/dependabot.yml`, `CONTRIBUTING.md`, `SECURITY.md`, `AGENTS.md`, `CLAUDE.md`, plus the generator's files. Update `docs/HANDBOOK.md`: set the **Scaffold** row (phase 6) to **Draft** with today's date.
+Offer, and add only on a yes, a local pre-commit hook `.git/hooks/pre-commit` running `npx --yes vibepatrol@latest --fail-on high --quiet`; it is local to this machine, not shared through git.
 
 ## Done when
 
-- [ ] Nothing was installed or generated without the user's go-ahead, and no existing file was overwritten without asking.
-- [ ] Install, lint, typecheck, test and build all pass locally (or the user was told exactly which commands to run).
-- [ ] `npx --yes vibepatrol@latest` reports no high or critical findings.
-- [ ] `.env` files are ignored, `.env.example` lists every variable with no values, and no secret is in any file.
-- [ ] `.github/workflows/ci.yml` runs the same commands as `AGENTS.md`, plus the vibepatrol job.
-- [ ] `AGENTS.md` and `README.md` contain real values: no `{{placeholder}}` left anywhere.
-- [ ] The stack in `package.json` or `pyproject.toml` matches ARCHITECTURE.md.
-- [ ] No feature code was written.
+- [ ] Nothing was installed, generated or overwritten without a yes.
+- [ ] Install, lint, typecheck, test and build pass (or the user was told which commands to run); vibepatrol shows no high or critical findings.
+- [ ] `.env` is ignored, `.env.example` lists every variable with no value, and no secret is in any file.
+- [ ] CI runs the same commands as `AGENTS.md`, plus vibepatrol. `AGENTS.md` is under 60 lines and every command in it works.
+- [ ] No placeholder remains and the stack in the manifest matches the architecture. No feature code was written.
+- [ ] `docs/HANDBOOK.md` (if present) shows phase 6 as Draft.
 
 ## Hand-off
 
-Show the new file tree (top two levels), then the exact commands that work now, in a copy-paste block:
+Show the new tree (two levels) and the commands that work now, in a copy-paste block (install, copy `.env.example` to `.env.local`, dev, test, lint). Mention the two manual steps for later: create the GitHub repo (for example `gh repo create <name> --private --source . --push`, run by the user), and turn on branch protection and private vulnerability reporting. Gate points: the stack, the working commands, the file count, what was not run. Running alone, suggest groundwork-plan next.
 
-```bash
-<install command>
-cp .env.example .env.local   # or .env, whichever your framework reads; then fill in your values
-<dev command>
-<test command>
-<lint command>
-```
+## References
 
-Mention the two manual steps for later: create the GitHub repository (for example `gh repo create <name> --private --source . --push`, run by the user) and switch on branch protection and private vulnerability reporting. Ask: **"Approve, change something, or skip?"** On approval set the Scaffold row to **Approved** and continue with phase 7 (groundwork-plan) inside `/groundwork`, or suggest it if running alone.
-
-In Express mode inside `/groundwork`, skip the approval question: leave the row at Draft and move on. The orchestrator asks for one approval at the end.
+- `references/interview-guide.md`, `references/stack-defaults.md`, `references/generators.md`, `references/agents-md-guide.md`
+- `assets/AGENTS.md`, `assets/repo/` (templates for every file above)

@@ -1,0 +1,12 @@
+{
+  "name": "groundwork",
+  "owner": { "name": "Abdullah Afaq" },
+  "plugins": [
+    {
+      "name": "groundwork",
+      "description": "Ten Agent Skills for day-zero project setup: brief, design, stack, security, infra, scaffold, plan, map and review.",
+      "version": "0.2.0",
+      "source": "./"
+    }
+  ]
+}

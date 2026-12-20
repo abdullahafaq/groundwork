@@ -1,86 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 960 468" role="img" aria-labelledby="title desc">
-  <title id="title">How /groundwork runs</title>
-  <desc id="desc">Seven phases in order, each ending at an approval gate where you approve, change or skip before the next one starts: 01 Brief writes PRD.md, 02 Design writes DESIGN.md, 03 Stack writes ARCHITECTURE.md and ADRs, 04 Security writes THREAT-MODEL.md, 05 Infra writes INFRA.md, 06 Scaffold sets up the repo with AGENTS.md, CI and tests, 07 Plan writes ROADMAP.md. Then you start building with task 1 of the roadmap. docs/HANDBOOK.md keeps the status of every phase so you can stop and resume.</desc>
-  <defs>
-    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
-      <path d="M16 0H0V16" fill="none" stroke="#F4EEE2" stroke-opacity="0.045" stroke-width="1"/>
-    </pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#7F91AA"/>
-    </marker>
-  </defs>
-
-  <!-- Tile: a solid background so the diagram reads on light and dark pages. -->
-  <rect width="960" height="468" rx="28" fill="#0E1A2B"/>
-  <rect width="960" height="468" rx="28" fill="url(#grid)"/>
-
-  <!-- Header -->
-  <rect x="40" y="26" width="140" height="38" rx="10" fill="#15243A" stroke="#2B3F5C"/>
-  <text x="110" y="51" text-anchor="middle" fill="#F5A524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="600">/groundwork</text>
-  <text x="198" y="51" fill="#C9D3E0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16">One question at a time, in plain English.</text>
-  <rect x="709" y="38" width="12" height="12" transform="rotate(45 715 44)" fill="#F5A524" stroke="#0E1A2B" stroke-width="2"/>
-  <text x="732" y="50" fill="#9FB0C7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14">you approve, change or skip</text>
-
-  <!-- Connectors and approval gates -->
-  <g fill="none" stroke="#7F91AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M238 152H265" marker-end="url(#arrow)"/>
-    <path d="M466 152H493" marker-end="url(#arrow)"/>
-    <path d="M694 152H721" marker-end="url(#arrow)"/>
-    <path d="M238 336H265" marker-end="url(#arrow)"/>
-    <path d="M466 336H493" marker-end="url(#arrow)"/>
-    <path d="M694 336H721" marker-end="url(#arrow)"/>
-    <path d="M822 214V244H138V273" marker-end="url(#arrow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" role="img" aria-labelledby="t d">
+  <title id="t">The groundwork phases</title>
+  <desc id="d">Seven phases in order: Brief, Design, Stack, Security, Infra, Scaffold and Plan. Each phase writes one document. After Plan, you start building with task M1.1 of the roadmap.</desc>
+  <rect width="960" height="220" rx="20" fill="#0F1A16"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">
+    <g fill="#16241F" stroke="#2B4036" stroke-width="1.5">
+      <rect x="24" y="64" width="104" height="72" rx="12"/>
+      <rect x="146" y="64" width="104" height="72" rx="12"/>
+      <rect x="268" y="64" width="104" height="72" rx="12"/>
+      <rect x="390" y="64" width="104" height="72" rx="12"/>
+      <rect x="512" y="64" width="104" height="72" rx="12"/>
+      <rect x="634" y="64" width="104" height="72" rx="12"/>
+      <rect x="756" y="64" width="104" height="72" rx="12" stroke="#10B981"/>
+    </g>
+    <g fill="#10B981" font-size="13" font-weight="700">
+      <text x="76" y="88">1</text><text x="198" y="88">2</text><text x="320" y="88">3</text><text x="442" y="88">4</text><text x="564" y="88">5</text><text x="686" y="88">6</text><text x="808" y="88">7</text>
+    </g>
+    <g fill="#F2F7F5" font-size="17" font-weight="700">
+      <text x="76" y="116">Brief</text><text x="198" y="116">Design</text><text x="320" y="116">Stack</text><text x="442" y="116">Security</text><text x="564" y="116">Infra</text><text x="686" y="116">Scaffold</text><text x="808" y="116">Plan</text>
+    </g>
+    <g fill="#8FA89E" font-size="12">
+      <text x="76" y="168">PRD</text><text x="198" y="168">DESIGN</text><text x="320" y="168">ARCHITECTURE</text><text x="442" y="168">THREAT-MODEL</text><text x="564" y="168">INFRA</text><text x="686" y="168">repo + AGENTS.md</text><text x="808" y="168">ROADMAP</text>
+    </g>
+    <g stroke="#2B4036" stroke-width="1.5"><path d="M128 100h18M250 100h18M372 100h18M494 100h18M616 100h18M738 100h18"/></g>
+    <path d="M860 100h18" stroke="#10B981" stroke-width="1.5"/>
+    <path d="M878 94l8 6-8 6z" fill="#10B981"/>
+    <text x="912" y="98" fill="#D7E4DE" font-size="13" font-weight="700">M1.1</text>
+    <text x="912" y="116" fill="#8FA89E" font-size="11">build</text>
+    <text x="480" y="36" fill="#8FA89E" font-size="13">Each phase reads the ones before it. Guided mode stops for your approval after each.</text>
   </g>
-  <rect x="244" y="144" width="16" height="16" transform="rotate(45 252 152)" fill="#F5A524" stroke="#0E1A2B" stroke-width="3"/>
-  <rect x="472" y="144" width="16" height="16" transform="rotate(45 480 152)" fill="#F5A524" stroke="#0E1A2B" stroke-width="3"/>
-  <rect x="700" y="144" width="16" height="16" transform="rotate(45 708 152)" fill="#F5A524" stroke="#0E1A2B" stroke-width="3"/>
-  <rect x="244" y="328" width="16" height="16" transform="rotate(45 252 336)" fill="#F5A524" stroke="#0E1A2B" stroke-width="3"/>
-  <rect x="472" y="328" width="16" height="16" transform="rotate(45 480 336)" fill="#F5A524" stroke="#0E1A2B" stroke-width="3"/>
-  <rect x="700" y="328" width="16" height="16" transform="rotate(45 708 336)" fill="#F5A524" stroke="#0E1A2B" stroke-width="3"/>
-  <rect x="472" y="236" width="16" height="16" transform="rotate(45 480 244)" fill="#F5A524" stroke="#0E1A2B" stroke-width="3"/>
-
-  <!-- Phases -->
-  <rect x="40" y="92" width="196" height="120" rx="14" fill="#15243A" stroke="#2B3F5C" stroke-width="1.5"/>
-  <text x="58" y="122" fill="#F5A524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1">01</text>
-  <text x="58" y="150" fill="#F4EEE2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700">Brief</text>
-  <text x="58" y="173" fill="#9FB0C7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5">Problem, users, MVP</text>
-  <text x="58" y="196" fill="#8CC4F2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">PRD.md</text>
-  <rect x="268" y="92" width="196" height="120" rx="14" fill="#15243A" stroke="#2B3F5C" stroke-width="1.5"/>
-  <text x="286" y="122" fill="#F5A524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1">02</text>
-  <text x="286" y="150" fill="#F4EEE2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700">Design</text>
-  <text x="286" y="173" fill="#9FB0C7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5">Flows, screens, data</text>
-  <text x="286" y="196" fill="#8CC4F2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">DESIGN.md</text>
-  <rect x="496" y="92" width="196" height="120" rx="14" fill="#15243A" stroke="#2B3F5C" stroke-width="1.5"/>
-  <text x="514" y="122" fill="#F5A524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1">03</text>
-  <text x="514" y="150" fill="#F4EEE2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700">Stack</text>
-  <text x="514" y="173" fill="#9FB0C7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5">Boring tech, on purpose</text>
-  <text x="514" y="196" fill="#8CC4F2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">ARCHITECTURE.md, ADRs</text>
-  <rect x="724" y="92" width="196" height="120" rx="14" fill="#15243A" stroke="#2B3F5C" stroke-width="1.5"/>
-  <text x="742" y="122" fill="#F5A524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1">04</text>
-  <text x="742" y="150" fill="#F4EEE2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700">Security</text>
-  <text x="742" y="173" fill="#9FB0C7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5">Threats, auth, secrets</text>
-  <text x="742" y="196" fill="#8CC4F2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">THREAT-MODEL.md</text>
-  <rect x="40" y="276" width="196" height="120" rx="14" fill="#15243A" stroke="#2B3F5C" stroke-width="1.5"/>
-  <text x="58" y="306" fill="#F5A524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1">05</text>
-  <text x="58" y="334" fill="#F4EEE2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700">Infra</text>
-  <text x="58" y="357" fill="#9FB0C7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5">Hosting, CI, backups, cost</text>
-  <text x="58" y="380" fill="#8CC4F2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">INFRA.md</text>
-  <rect x="268" y="276" width="196" height="120" rx="14" fill="#15243A" stroke="#2B3F5C" stroke-width="1.5"/>
-  <text x="286" y="306" fill="#F5A524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1">06</text>
-  <text x="286" y="334" fill="#F4EEE2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700">Scaffold</text>
-  <text x="286" y="357" fill="#9FB0C7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5">A healthy repo that runs</text>
-  <text x="286" y="380" fill="#8CC4F2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">AGENTS.md, CI, tests</text>
-  <rect x="496" y="276" width="196" height="120" rx="14" fill="#15243A" stroke="#2B3F5C" stroke-width="1.5"/>
-  <text x="514" y="306" fill="#F5A524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1">07</text>
-  <text x="514" y="334" fill="#F4EEE2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700">Plan</text>
-  <text x="514" y="357" fill="#9FB0C7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5">Milestones, first tasks</text>
-  <text x="514" y="380" fill="#8CC4F2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">ROADMAP.md</text>
-  <rect x="724" y="276" width="196" height="120" rx="14" fill="#0E1A2B" stroke="#F5A524" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <text x="742" y="306" fill="#F5A524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1">NEXT</text>
-  <text x="742" y="334" fill="#F4EEE2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700">Start building</text>
-  <text x="742" y="357" fill="#9FB0C7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5">The AI follows the plan</text>
-  <text x="742" y="380" fill="#8CC4F2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">task 1 of ROADMAP.md</text>
-
-  <!-- Footer -->
-  <text x="40" y="436" fill="#9FB0C7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14"><tspan fill="#8CC4F2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">docs/HANDBOOK.md</tspan> keeps the status of every phase, so you can stop any time and pick up later.</text>
 </svg>

@@ -54,7 +54,7 @@ if (!existsSync(rootCard)) {
 const mapped = new Set();
 if (existsSync(rootCard)) {
   const text = readFileSync(rootCard, "utf8");
-  const mapMatch = text.match(/^##\s+Map\s*$([\s\S]*?)(?=^##\s|(?![\s\S]))/m);
+  const mapMatch = text.match(/^##\s+(?:Repo\s+)?Map\s*$([\s\S]*?)(?=^##\s|(?![\s\S]))/mi);
   if (!mapMatch) {
     errors.push("AGENTS.md has no '## Map' section pointing to the folder cards");
   } else {
@@ -139,10 +139,10 @@ if (existsSync(playbooks)) {
 // Report.
 console.log(`\n  map-check  ${dim(root)}\n`);
 console.log(`  ${mapped.size} folder card${mapped.size === 1 ? "" : "s"} in the Map\n`);
-for (const e of errors) console.log(`  ${red("✖")} ${e}`);
-for (const w of warnings) console.log(`  ${yellow("▲")} ${w}`);
-if (errors.length === 0 && warnings.length === 0) console.log(`  ${green("✔")} The map is complete and every link resolves.`);
+for (const e of errors) console.log(`  ${red("x")} ${e}`);
+for (const w of warnings) console.log(`  ${yellow("!")} ${w}`);
+if (errors.length === 0 && warnings.length === 0) console.log(`  ${green("ok")} The map is complete and every link resolves.`);
 console.log(
-  `\n  ${errors.length} error${errors.length === 1 ? "" : "s"} · ${warnings.length} warning${warnings.length === 1 ? "" : "s"}\n`,
+  `\n  ${errors.length} error${errors.length === 1 ? "" : "s"}, ${warnings.length} warning${warnings.length === 1 ? "" : "s"}\n`,
 );
 process.exit(errors.length > 0 ? 1 : 0);

@@ -14,7 +14,7 @@ Before it says anything, groundwork checks where you are and picks the first cas
 | An existing codebase, no handbook | **Works around it.** Reads your README and package manifest, sums up what's there, and promises not to overwrite your files without asking. If you already have planning docs, it offers a review first. |
 | An empty or nearly empty folder | **Starts fresh.** |
 
-## 2. Three opening questions
+## 2. Opening questions
 
 Asked one at a time:
 
@@ -23,15 +23,32 @@ Asked one at a time:
    - **Beginner** (default): every term is explained the first time it comes up, and each step starts with one sentence on why it matters.
    - **Experienced**: short and to the point. Explanations only if you ask.
 3. **How do you want to work?**
-   - **Guided** (default): it stops after each of the seven phases so you can approve or change the result.
+   - **Guided** (default): it stops after each phase so you can approve or change the result.
    - **Express**: it makes sensible assumptions, asks only questions it really can't answer for you, and shows you everything at the end. Every guess is listed under "Assumptions to check" so nothing is hidden.
 
+If a [specstarter](https://abdullahafaq.github.io/specstarter/) `SPEC.md` exists in the folder, the brief phase imports it instead of asking the same questions again.
+
 Then it creates `docs/HANDBOOK.md`, which holds your settings and the status of every phase.
+
+## Depth and mode
+
+Two choices shape every run. They are stored in `docs/HANDBOOK.md`.
+
+| Depth | What it produces |
+| --- | --- |
+| **Quick** (about 10 minutes) | A short PRD, a stack decision record, the repo skeleton with `AGENTS.md`, and a roadmap. Design, Security and Infra are skipped, but the security rules still go into `AGENTS.md` and CI. |
+| **Standard** (about 30 minutes) | Brief, Design, Stack, Security, Scaffold and Plan. Infra is skipped, and spend caps and backups become roadmap tasks. |
+| **Full** | Every phase in full. |
+
+| Mode | What it does |
+| --- | --- |
+| **Guided** | Stops for approval after each phase. |
+| **Express** | Keeps going and lists every assumption. |
 
 ## 3. The seven phases
 
 <p align="center">
-  <img src="../assets/flow.svg" width="100%" alt="The seven phases in order, Brief, Design, Stack, Security, Infra, Scaffold and Plan, each followed by an approval gate, ending with task 1 of the roadmap.">
+  <img src="../assets/flow.svg" width="100%" alt="The seven phases in order: Brief, Design, Stack, Security, Infra, Scaffold and Plan, each writing one document, followed by task M1.1 of the roadmap.">
 </p>
 
 | # | Phase | Reads | Writes | The big question |
@@ -42,9 +59,11 @@ Then it creates `docs/HANDBOOK.md`, which holds your settings and the status of 
 | 4 | Security | PRD, design, architecture | `docs/security/THREAT-MODEL.md` | What could go wrong, and what stops each thing? |
 | 5 | Infra | everything so far | `docs/infra/INFRA.md` | Where does it run, how does it get there, and what will it cost? |
 | 6 | Scaffold | everything so far | repo files, `AGENTS.md`, `CLAUDE.md` | Can someone clone this and have it install, lint, test and build? |
-| 7 | Plan | everything | `docs/roadmap/ROADMAP.md` | What are the milestones, and what's task 1? |
+| 7 | Plan | everything | `docs/roadmap/ROADMAP.md` | What are the milestones, and what is task M1.1? |
 
 Each phase follows the same pattern: read the earlier documents, ask only what they don't already answer, fill in the template, then stop at the approval gate. The questions always come with a recommended default and two or three options, so you can answer with one letter or just say "default".
+
+Roadmap tasks are shaped like prompts: Goal, Context, Constraints and Done when. Each runs in one session, for example "Do task M1.3 from docs/roadmap/ROADMAP.md".
 
 Every phase is also a skill you can run on its own. See [Skills](SKILLS.md).
 
@@ -93,22 +112,23 @@ After the last phase it runs a quick consistency review (the same checks as [`/g
 - the exact prompt to start it:
 
 ```
-Read AGENTS.md and docs/HANDBOOK.md, then do task M0.1 from docs/roadmap/ROADMAP.md.
+Do task M1.1 from docs/roadmap/ROADMAP.md
 ```
 
 ## Why AGENTS.md matters
 
 The scaffold phase writes an `AGENTS.md` at the root of your project. It's a plain-language rulebook for any AI agent working in the repo: read the handbook first, here's the stack, here are the commands, here are the conventions, here are the security rules that are not up for debate (never hardcode secrets, access rules on every table, and so on), and here's what "done" means for a task.
 
-`CLAUDE.md` contains `@AGENTS.md`, which makes Claude Code load the same rules. Codex, Cursor and many other agents read `AGENTS.md` directly. That's how the plan survives past day zero: every new session starts by reading the rules instead of guessing.
+`CLAUDE.md` contains `@AGENTS.md`, which makes Claude Code load the same rules. Codex, Copilot, Gemini CLI, Grok Build and many other agents read `AGENTS.md` directly. That's how the plan survives past day zero: every new session starts by reading the rules instead of guessing.
+
+## Design principles
+
+- **Self-contained skills.** Each folder under `skills/` holds its own `SKILL.md`, `references/` and `assets/`, and uses relative paths only. Copy one skill anywhere and it still works.
+- **Agent-neutral.** No skill depends on one agent's variables or commands. Packaging for each agent lives in manifest files at the repo root. See [Install](INSTALL.md).
+- **One source of truth.** Shared material (templates, stack defaults, the security baseline, the glossary and interview guide) lives once in `shared/`. `scripts/sync-skills.mjs` copies it into each skill, and CI fails if the copies drift.
+- **Ask, then write.** One question at a time with a default, and a stop before anything outward-facing.
+- **Small, checkable output.** Roadmap tasks end in a "Done when" you can verify.
 
 ## Where the content comes from
 
-The skills don't make documents up from scratch. They fill in templates and lean on shared reference files, all in this repo:
-
-| Folder | What's in it |
-| --- | --- |
-| [`templates/`](../templates/) | The documents: PRD, design, architecture, ADR, threat model, infra, roadmap, handbook and `AGENTS.md`. `templates/repo/` has the scaffold files (CI, issue forms, `SECURITY.md`, `.gitignore`, `.env.example` and more). |
-| [`reference/`](../reference/) | [`stack-defaults.md`](../reference/stack-defaults.md) (boring stacks per project type, with reasons and when not to use them), [`security-baseline.md`](../reference/security-baseline.md) (the checklist every project gets), [`glossary.md`](../reference/glossary.md) (plain-English definitions) and [`interview-guide.md`](../reference/interview-guide.md) (how every question is asked). |
-
-In Claude Code the skills find these through `${CLAUDE_PLUGIN_ROOT}`. Agents that don't set that variable look two levels above the skill's own `SKILL.md`, which is the root of this repo. Want different templates or defaults? See [Customising](CUSTOMISING.md).
+Skills fill in templates and lean on shared reference files. The sources are in `shared/`, and the sync script copies what each skill needs into its own `references/` and `assets/`. Edit `shared/`, run `npm run sync`, and commit both. See [Customising](CUSTOMISING.md).

@@ -6,46 +6,50 @@ By taking part you agree to the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Setup
 
-You need Node 20 or newer, and Claude Code if you want to try your changes. There's nothing to install: the repo has no dependencies.
+You need Node 20 or newer (Node 22.20 or newer for `npx skills`). There are no dependencies to install.
 
 ```bash
 git clone https://github.com/abdullahafaq/groundwork.git
 cd groundwork
+npm run sync:check
 npm run validate
 ```
 
-`npm run validate` runs [`scripts/validate.mjs`](scripts/validate.mjs), the same checks CI runs on every push:
-
-| Check | What it looks at |
+| Script | What it does |
 | --- | --- |
-| Plugin manifests | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `package.json` parse, have the fields Claude Code needs, and agree on name and version. The latest `CHANGELOG.md` entry matches the version too. |
-| Skills | Every `skills/<folder>/SKILL.md` has frontmatter that strict YAML parsers accept (no unquoted `: ` inside a value). `name` matches the folder. `description` exists, says when to use the skill, and is 1024 characters or fewer. The README badge and skills table, and `docs/SKILLS.md`, cover every skill. |
-| Template paths | Every `templates/...` or `reference/...` path mentioned in a skill, a doc or the README exists. |
-| Writing style | No em dashes in any text file. |
-| Links | Every relative link and image in a Markdown file resolves, including `#heading` anchors. Files under `templates/` are skipped, because their links point into the user's future project. |
+| `npm run sync` | Copies the sources in `shared/` into each skill's `references/` and `assets/`. |
+| `npm run sync:check` | Fails if any copy differs from its source. |
+| `npm run validate` | Checks manifests, skill frontmatter, relative paths, house style and links. |
 
-On GitHub, problems also show up as annotations on the pull request. Set `NO_COLOR=1` if you want plain output.
+CI runs all three, plus the version check and `npx skills add ./ --list`. On GitHub, problems show as annotations on the pull request.
+
+## Versions
+
+Every manifest that carries a version must match: `package.json`, `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json` and the plugin entry in `.github/plugin/marketplace.json`. Bump them together, add a `CHANGELOG.md` entry, and CI checks they agree.
 
 ## Trying your changes
 
-Start Claude Code with your local copy loaded as a plugin, from an empty scratch folder:
+Load your local copy in the agent you use, from an empty scratch folder. In Claude Code:
 
 ```bash
 mkdir -p /tmp/gw-test && cd /tmp/gw-test
 claude --plugin-dir /path/to/your/groundwork
 ```
 
-Then run `/groundwork` (or a single phase, like `/groundwork-security`). Try it in both Beginner and Experienced explain levels, and in both Guided and Express mode, if your change touches the interview.
+Then run the `groundwork` skill, or a single phase. Try Quick and Full depth, and Guided and Express mode, if your change touches the interview. For other agents, copy `skills/*` into `.agents/skills/` as described in [docs/INSTALL.md](docs/INSTALL.md).
 
 ## How the repo fits together
 
 | Folder | What lives there |
 | --- | --- |
-| `skills/` | One folder per skill, each with a `SKILL.md`: the instructions the agent follows. |
-| `templates/` | The documents the skills fill in, with `<!-- guidance -->` comments and `{{placeholders}}`. `templates/repo/` holds the scaffold files. |
-| `reference/` | Shared knowledge the skills read: stack defaults, the security baseline, the glossary and the interview guide. |
+| `skills/` | One self-contained folder per skill: `SKILL.md`, `references/`, `assets/`. Relative paths only. |
+| `shared/` | The single source for material used by several skills (templates, stack defaults, the security baseline, the glossary, the interview guide). |
+| `scripts/` | The sync and validate scripts. |
 | `examples/studybuddy/` | A complete run, so people can see the output before they try it. |
 | `docs/` | Docs for people using groundwork. |
+| Root manifests | `plugin.json`, `.claude-plugin/`, `.cursor-plugin/`, `.agents/plugins/`, `.github/plugin/` and `gemini-extension.json` package the skills for each agent. |
+
+Edit `shared/`, not the copies inside `skills/`, then run `npm run sync` and commit both.
 
 ### The output contract
 
@@ -56,21 +60,21 @@ The paths groundwork writes in a user's project (`docs/HANDBOOK.md`, `docs/produ
 - Frontmatter has `name` (same as the folder) and `description`, written in the third person and saying **when** to use the skill, for example "Use when starting a new project and there is no PRD yet."
 - Write the body as clear, numbered steps for the agent. Keep it focused, roughly 80 to 200 lines.
 - End with an **Output** section naming the exact file paths it writes, and a **Done when** checklist.
-- Point at templates through the plugin root, like `${CLAUDE_PLUGIN_ROOT}/templates/PRD.md`, and keep the fallback line for agents that don't set that variable.
-- Ask one question at a time and always offer a default. See [`reference/interview-guide.md`](reference/interview-guide.md).
+- Use relative paths inside the skill folder (for example `assets/PRD.md`). Never depend on an agent-specific variable.
+- Ask one question at a time and always offer a default. See `shared/reference/interview-guide.md`.
 - Anything outward-facing (installing packages, `git init`, `gh`) must be asked first. Nothing ever gets pushed.
 
 ### Changing a template or the stack defaults
 
 - Keep the `{{placeholders}}` and the "Why pros do this" notes. They're what make the output teach.
-- A new stack default in [`reference/stack-defaults.md`](reference/stack-defaults.md) needs the reasons to pick it **and** when not to.
+- A new stack default in `shared/reference/stack-defaults.md` needs the reasons to pick it **and** when not to.
 - If a template changes shape, update `examples/studybuddy` so it still matches.
 
 ## House style
 
 - Plain words and short sentences. Write for a smart first-year student.
 - British spelling: colour, organise, behaviour, licence (the noun).
-- No em dashes. Use a colon, comma, full stop or brackets. The validator checks.
+- No em or en dashes. Use a colon, comma, full stop or brackets. The validator checks.
 - No hype words ("seamless", "supercharge" and friends).
 - Every claim must be true of what ships. Don't document a feature that doesn't exist yet.
 - Never put anything that looks like a real secret in a file, even in an example. Use obviously fake masked values like `sk-ant-••••••••3f2a`.

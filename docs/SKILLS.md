@@ -18,6 +18,8 @@ groundwork ships ten skills. `/groundwork` runs the seven phase skills in order.
 > [!TIP]
 > Skills are namespaced by plugin in Claude Code. The short names above work unless another command already uses the name; if so, use the full form, like `/groundwork:groundwork-security`. You can also ask in plain words ("write a threat model for this app") and Claude Code picks the skill from its description.
 
+Every skill is self-contained: it carries its own `references/` and `assets/` and uses relative paths. The orchestrator offers three depths (Quick, Standard, Full) and two modes (Guided, Express). See [How it works](HOW-IT-WORKS.md#depth-and-mode).
+
 Every phase skill starts the same way: it reads `docs/HANDBOOK.md` for your explain level and mode (if there's no handbook yet, it creates one, starting at Beginner and Guided), reads the earlier documents, and only asks what they don't already answer. If an earlier document is missing, it says which one and offers to run that phase first.
 
 ---
@@ -55,7 +57,7 @@ See [How it works](HOW-IT-WORKS.md) for the full flow.
 **Phase 3: architecture and stack.** Picks the tools on purpose and writes down why.
 
 - **Use it when** the design is settled and you need to choose a stack, or you want an existing choice written up properly.
-- **It asks** whether you have a reason to use something specific. If not, it classifies the project (web app, static site, API, mobile app, CLI, AI app, browser extension, data notebook or game) and recommends the default from [`reference/stack-defaults.md`](../reference/stack-defaults.md).
+- **It asks** whether you have a reason to use something specific. If not, it classifies the project (web app, static site, API, mobile app, CLI, AI app, browser extension, data notebook or game) and recommends the default from `shared/reference/stack-defaults.md`.
 - **It writes** `docs/architecture/ARCHITECTURE.md` (a Mermaid system diagram, components, a stack table with reasons, data flow and scaling limits), `docs/architecture/adr/0001-record-architecture-decisions.md` and `docs/architecture/adr/0002-<stack-choice>.md`. ADRs (architecture decision records) are one-page notes of a decision and why it was made. It also goes back to `docs/design/DESIGN.md` to add the real data types, a schema sketch and how each action runs on the chosen stack.
 - **Principles:** choose boring technology, keep the fewest moving parts, and prefer managed services to running your own. For AI apps: model calls only from the server, streaming, a cost-per-request estimate, versioned prompts and an evals folder.
 
@@ -65,7 +67,7 @@ See [How it works](HOW-IT-WORKS.md) for the full flow.
 
 - **Use it when** a project has a design and architecture but no threat model, or you want to know how to make a new app safe before building it.
 - **It asks** what personal data you store, who can do what, whether anything costs money per use (and the most you'd be OK losing in a bad month), whether you take payments, whether users can post content others see, and where your users are.
-- **It writes** `docs/security/THREAT-MODEL.md`: assets, actors, trust boundaries (Mermaid), a STRIDE table of 8 to 15 threats specific to your app with likelihood, impact and a concrete fix for each, the sign-in plan (a managed provider), who can read and write each entity (and where that's enforced, like database row level security), a secrets plan, input validation, privacy, abuse cases, rate limits and spend caps with real numbers, dependencies, logging, backups, and the full [security baseline](../reference/security-baseline.md) as a checklist.
+- **It writes** `docs/security/THREAT-MODEL.md`: assets, actors, trust boundaries (Mermaid), a STRIDE table of 8 to 15 threats specific to your app with likelihood, impact and a concrete fix for each, the sign-in plan (a managed provider), who can read and write each entity (and where that's enforced, like database row level security), a secrets plan, input validation, privacy, abuse cases, rate limits and spend caps with real numbers, dependencies, logging, backups, and the full [security baseline](../shared/reference/security-baseline.md) as a checklist.
 - It recommends [vibepatrol](https://github.com/abdullahafaq/vibepatrol) to catch mistakes once you start building.
 
 ## `/groundwork-infra`
