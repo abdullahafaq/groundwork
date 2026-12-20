@@ -1,0 +1,10 @@
+{
+  "name": "groundwork",
+  "version": "0.1.0",
+  "description": "Start your project the way a senior engineer would. Turns your idea into a PRD, a design, an architecture, a threat model, an infra plan, a roadmap and a properly set-up repo, and explains every step.",
+  "author": { "name": "Abdullah Afaq", "url": "https://github.com/abdullahafaq" },
+  "homepage": "https://github.com/abdullahafaq/groundwork",
+  "repository": "https://github.com/abdullahafaq/groundwork",
+  "license": "MIT",
+  "keywords": ["skills", "project-setup", "prd", "architecture", "threat-model", "adr", "roadmap", "scaffold", "beginners", "students", "repo-map", "agents-md"]
+}

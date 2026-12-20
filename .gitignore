@@ -1,0 +1,16 @@
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Node (there are no dependencies, but just in case)
+node_modules/
+npm-debug.log*
+*.log
+
+# Never commit real secrets
+.env
+.env.*
+!.env.example

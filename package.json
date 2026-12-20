@@ -1,0 +1,16 @@
+{
+  "name": "groundwork",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Start your project the way a senior engineer would. A Claude Code plugin (Agent Skills) for day-zero project setup.",
+  "license": "MIT",
+  "author": "Abdullah Afaq (https://github.com/abdullahafaq)",
+  "homepage": "https://github.com/abdullahafaq/groundwork",
+  "repository": { "type": "git", "url": "git+https://github.com/abdullahafaq/groundwork.git" },
+  "bugs": { "url": "https://github.com/abdullahafaq/groundwork/issues" },
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  }
+}

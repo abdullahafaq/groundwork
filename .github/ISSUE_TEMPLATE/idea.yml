@@ -1,0 +1,30 @@
+name: Idea
+description: A better template, a new stack default, a question the interview should ask, or a whole new skill
+labels: [idea]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: What kind of idea?
+      options:
+        - A template (PRD, design, architecture, threat model, infra, roadmap, AGENTS.md)
+        - A stack default
+        - The interview (questions, defaults, explanations)
+        - The security baseline
+        - A new skill
+        - Docs
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should change, and what problem does it solve for someone starting a project?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: Optional. What would the output look like, or which project would it help?

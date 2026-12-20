@@ -1,0 +1,52 @@
+name: Bug report
+description: A skill did the wrong thing, a document came out wrong, or something was confusing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Please don't paste secrets, API keys or private project details.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead? The part of the chat or document where it went wrong helps a lot.
+    validations:
+      required: true
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill?
+      options:
+        - /groundwork (the whole flow)
+        - /groundwork-brief
+        - /groundwork-design
+        - /groundwork-stack
+        - /groundwork-security
+        - /groundwork-infra
+        - /groundwork-scaffold
+        - /groundwork-plan
+        - /groundwork-review
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: settings
+    attributes:
+      label: Explain level and mode
+      multiple: true
+      options:
+        - Beginner
+        - Experienced
+        - Guided
+        - Express
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: e.g. Claude Code 2.1.x (`claude --version`), Codex, Cursor
+  - type: input
+    id: version
+    attributes:
+      label: groundwork version
+      placeholder: e.g. 0.1.0 (see /plugin)

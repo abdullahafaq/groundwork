@@ -1,0 +1,91 @@
+# Customising
+
+Everything groundwork writes comes from plain Markdown files in this repo. Change those and you change the output. No code, no build step.
+
+Common reasons to customise:
+
+- your team always uses a particular stack, and you're tired of saying so;
+- your uni course wants a PRD with specific sections, or a marking rubric built in;
+- your company has security rules every project must follow;
+- you'd like the documents in a different shape, or in another language.
+
+## Make your own copy
+
+1. Fork [abdullahafaq/groundwork](https://github.com/abdullahafaq/groundwork) on GitHub (or clone it and push it to your own repo).
+2. Make your changes (see below).
+3. Run `npm run validate` to check nothing broke. You need Node 20 or newer and nothing else.
+4. Install your fork instead of the original. In Claude Code:
+
+   ```
+   /plugin marketplace add your-name/your-fork
+   /plugin install groundwork@groundwork
+   ```
+
+   The part after `@` is the marketplace name from your fork's `.claude-plugin/marketplace.json`. If you rename the marketplace there, use the new name.
+
+While you're editing, you can load your local copy without installing anything:
+
+```bash
+claude --plugin-dir /path/to/your/groundwork
+```
+
+## Change the templates
+
+The documents live in [`templates/`](../templates/), one file per document:
+
+| Template | Becomes |
+| --- | --- |
+| `templates/PRD.md` | `docs/product/PRD.md` |
+| `templates/DESIGN.md` | `docs/design/DESIGN.md` |
+| `templates/ARCHITECTURE.md` | `docs/architecture/ARCHITECTURE.md` |
+| `templates/ADR.md` | every ADR in `docs/architecture/adr/` |
+| `templates/THREAT-MODEL.md` | `docs/security/THREAT-MODEL.md` |
+| `templates/INFRA.md` | `docs/infra/INFRA.md` |
+| `templates/ROADMAP.md` | `docs/roadmap/ROADMAP.md` |
+| `templates/HANDBOOK.md` | `docs/HANDBOOK.md` |
+| `templates/AGENTS.md` | `AGENTS.md` |
+| `templates/repo/` | the scaffold files: CI workflows, issue forms, PR template, `SECURITY.md`, `CONTRIBUTING.md`, `.editorconfig`, `.gitignore` and `.env.example` |
+
+Each template mixes three things:
+
+- **Headings and tables**: the shape of the document. The skills keep these exactly, so add, remove or reorder sections here.
+- **`{{placeholders}}`**: the values the agent fills in.
+- **`<!-- guidance -->` comments**: instructions to the agent about what good looks like for that section. They're removed from the final document, so this is where to put your house rules ("every user story needs an acceptance criterion", "always include a GDPR section").
+
+> [!WARNING]
+> Keep the phase names and status words in `templates/HANDBOOK.md` (Not started, Draft, Approved, Skipped). The orchestrator reads them to know where to resume.
+
+## Change the stack defaults
+
+[`reference/stack-defaults.md`](../reference/stack-defaults.md) is what the stack phase recommends when you don't have a preference. It's organised by project type, and every default comes with the reasons to pick it and when not to.
+
+To make your team's stack the default, edit the entry for that project type. Keep both halves: the reasons are what the stack phase copies into ADR 0002, and the "when not to" part is how it knows to suggest something else.
+
+## Change the security baseline
+
+[`reference/security-baseline.md`](../reference/security-baseline.md) is the checklist every threat model ends with. Each item has an id (like `SB-01`) that threats and mitigations point to, so add new items with new ids rather than renumbering old ones.
+
+## Change how it talks
+
+- [`reference/interview-guide.md`](../reference/interview-guide.md) sets how every question is asked: one at a time, with a recommended default and two or three options. Change the tone or the question format here.
+- [`reference/glossary.md`](../reference/glossary.md) holds the plain-English definitions used at the Beginner explain level. Add the terms your course or team uses.
+
+## Fork it for a uni course
+
+A course fork is a good way to give every student the same professional starting point. A setup that works well:
+
+1. Set the stack you teach as the default for each project type you allow.
+2. Add your required sections to `templates/PRD.md` and `templates/DESIGN.md`, with a `<!-- guidance -->` comment explaining what you're looking for.
+3. Add your course's rules to `templates/AGENTS.md` (for example, "explain every new function in a comment" or "no packages outside this list"), so students' agents follow them too.
+4. Ask students to run `/groundwork` and hand in `docs/` with their first milestone.
+
+## Change the skills themselves
+
+The skills are in `skills/<name>/SKILL.md`, written as numbered steps for the agent. You can edit them like any other Markdown file. A few rules keep them working (the validator checks the first three):
+
+- the frontmatter `name` must match the folder name;
+- the `description` must say when to use the skill and stay under 1024 characters;
+- any `templates/...` or `reference/...` path a skill mentions must exist;
+- the output paths are a contract between skills. If you change one, change it everywhere. See [CONTRIBUTING.md](../CONTRIBUTING.md#the-output-contract).
+
+If you make something other people would want, a pull request is very welcome.
