@@ -27,6 +27,9 @@
 
 Most beginner projects don't die because the code is hard. They die because nobody decided what the thing actually was, which stack it was on, or what "done" looked like, so the AI kept guessing and the project drifted until it broke at about 70%. Professional engineers don't start with code. They start with a short brief, a design, a stack they picked on purpose, a quick look at what could go wrong, and a repo that's set up to stay healthy. I built groundwork so students and anyone coming to coding through AI can start that way too, without already knowing what any of those words mean.
 
+> [!TIP]
+> New to building with AI? groundwork is one step of **[howtovibe](https://abdullahafaq.github.io/howtovibe/)**, a free course on vibe coding the proper way: plan, structure, prompt, secure and ship like an engineer.
+
 ## The problem
 
 If you're new, the first message you send is usually something like "build me a study app with login". What comes back often runs. Then a week later:
