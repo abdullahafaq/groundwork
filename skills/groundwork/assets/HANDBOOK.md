@@ -4,7 +4,7 @@
 
 ## Start here
 1. `product/PRD.md`: what we are building, and what we are not.
-2. `architecture/ARCHITECTURE.md`: how the pieces fit, and why.
+2. `architecture/ARCHITECTURE.md` (if it exists; Quick depth skips it) and `architecture/adr/`: how the pieces fit, and why.
 3. `../AGENTS.md`: the working rules for people and AI agents.
 4. `roadmap/ROADMAP.md`: what to work on next.
 

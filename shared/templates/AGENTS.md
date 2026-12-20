@@ -5,7 +5,7 @@ If a chat message conflicts with this file or the docs, stop and ask.
 
 ## Read first
 1. `docs/product/PRD.md`: what we build, and the "Not in v1" list. Do not build those.
-2. `docs/architecture/ARCHITECTURE.md` and `adr/`: the stack and why.
+2. `docs/architecture/ARCHITECTURE.md` (if it exists) and `adr/`: the stack and why.
 3. `docs/roadmap/ROADMAP.md`: the current milestone and your task.
 Before a screen or action read `docs/design/DESIGN.md`. Before auth, data or secrets read `docs/security/THREAT-MODEL.md`.
 
@@ -22,7 +22,7 @@ No new framework, database, service or big dependency without an ADR. Propose on
 | Lint | `{{lint_command}}` |
 | Typecheck | `{{typecheck_command}}` |
 | Build | `{{build_command}}` |
-| Safety scan | `npx --yes vibepatrol@latest` |
+| Safety scan | `npx --yes vibepatrol@0.2.2` |
 
 ## Repo map
 ```text

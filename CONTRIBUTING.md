@@ -58,8 +58,8 @@ The paths groundwork writes in a user's project (`docs/HANDBOOK.md`, `docs/produ
 ### Writing or changing a skill
 
 - Frontmatter has `name` (same as the folder) and `description`, written in the third person and saying **when** to use the skill, for example "Use when starting a new project and there is no PRD yet."
-- Write the body as clear, numbered steps for the agent. Keep it focused, roughly 80 to 200 lines.
-- End with an **Output** section naming the exact file paths it writes, and a **Done when** checklist.
+- Write the body as clear, numbered steps for the agent. Keep it focused: the current skills run from about 60 to 90 lines.
+- Name the exact file paths the skill writes in the body (the step that writes them), and end with a **Done when** checklist and a **References** list. Section names vary by skill, for example **Before you start**, **Step 1** or **Write it**.
 - Use relative paths inside the skill folder (for example `assets/PRD.md`). Never depend on an agent-specific variable.
 - Ask one question at a time and always offer a default. See `shared/reference/interview-guide.md`.
 - Anything outward-facing (installing packages, `git init`, `gh`) must be asked first. Nothing ever gets pushed.

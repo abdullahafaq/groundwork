@@ -49,7 +49,7 @@ Exit criteria:
 - **Done when:**
   - [ ] Two-factor is on for GitHub, Vercel, Supabase, Sentry, UptimeRobot and the owner's email.
   - [ ] Projects `studybuddy-staging` and `studybuddy-prod` exist in London, and `supabase start` runs locally.
-  - [ ] `.env.example` lists the six variables in the secrets plan with no values, and `npx --yes vibepatrol@latest` is clean.
+  - [ ] `.env.example` lists the six variables in the secrets plan with no values, and `npx --yes vibepatrol@0.2.2` is clean.
 - **Serves:** SB-01, SB-02, SB-05, SB-11, SB-33 · **Depends on:** M0.1 · **Size:** M
 
 ### M0.3 Write the schema migration and seed data

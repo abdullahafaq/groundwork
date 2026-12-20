@@ -55,14 +55,15 @@ Details, update and uninstall steps, and troubleshooting are in the [install gui
 Open your agent in an empty folder, or in a repo that has no docs yet, and say:
 
 ```
-I have an app idea
+I have an app idea, help me start it properly
 ```
 
-or run the `groundwork` skill directly. It asks three things first:
+or run the `groundwork` skill directly. It asks four things first:
 
 1. What you are building and who it is for, in a sentence or two.
-2. How deep to go.
-3. How hands-on you want to be.
+2. How deep to go (Quick, Standard or Full).
+3. How hands-on you want to be (Guided or Express).
+4. How much to explain (Beginner or Experienced).
 
 | Depth | What you get |
 | --- | --- |
@@ -80,7 +81,7 @@ If you already have a `SPEC.md` from [specstarter](https://abdullahafaq.github.i
 When it finishes you get the first roadmap task as a prompt:
 
 ```
-Do task M1.3 from docs/roadmap/ROADMAP.md
+Read AGENTS.md, then do task M0.1 from docs/roadmap/ROADMAP.md.
 ```
 
 Each roadmap task is shaped like a prompt (Goal, Context, Constraints, Done when) and is meant to run in one session.
@@ -88,7 +89,7 @@ Each roadmap task is shaped like a prompt (Goal, Context, Constraints, Done when
 ## The phases
 
 <p align="center">
-  <img src="assets/flow.svg" width="100%" alt="The seven phases in order: Brief, Design, Stack, Security, Infra, Scaffold and Plan, each writing one document, followed by task M1.1 of the roadmap.">
+  <img src="assets/groundwork-flow.svg" width="100%" alt="The seven phases in order: Brief, Design, Stack, Security, Infra, Scaffold and Plan, each writing one document, followed by task M0.1 of the roadmap.">
 </p>
 
 `groundwork` runs the seven phases in order. Each is also its own skill, so you can run one alone, for example a threat model for a project you already started.
@@ -153,7 +154,7 @@ groundwork has no server and sends nothing anywhere. Your conversation goes wher
 | Doc | What is in it |
 | --- | --- |
 | [Install](docs/INSTALL.md) | Per-agent install, update, uninstall and troubleshooting. |
-| [How it works](docs/HOW-IT-WORKS.md) | The flow, depth modes, approval gates, resuming and design principles. |
+| [How it works](docs/HOW-IT-WORKS.md) | The flow, depths, modes, approval gates, resuming and design principles. |
 | [Skills](docs/SKILLS.md) | Every skill: when to use it, what it asks, what it writes. |
 | [Customising](docs/CUSTOMISING.md) | Change templates and stack defaults, or fork it for a team or course. |
 | [FAQ](docs/FAQ.md) | Common questions. |

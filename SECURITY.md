@@ -7,10 +7,10 @@ groundwork is a set of Markdown instructions (skills) and templates. It has no c
 On top of that, the skills tell the agent to:
 
 - ask before running any installer (like `npm create vite@latest`), before `git init`, and before creating GitHub issues with `gh`;
-- never push, and never write a real secret into any file (secrets go in `.env`, which is git-ignored, and only placeholders go in `.env.example`);
+- never commit or push, and never write a real secret into any file (secrets go in `.env`, which is git-ignored, and only placeholders go in `.env.example`);
 - never write your app's feature code.
 
-The only script in this repo is `scripts/validate.mjs`, which checks the repo itself. It reads files and prints results. It doesn't touch the network or write anything.
+The scripts in this repo are `scripts/validate.mjs`, `scripts/sync-skills.mjs` and `scripts/map-check.mjs`. `validate.mjs` checks the repo itself: it reads files and prints results, and doesn't touch the network or write anything. `sync-skills.mjs` copies the sources in `shared/` into each skill folder (and only writes there when run without `--check`). `map-check.mjs` is shipped with the map skill and reads a project's folder cards and playbooks, then prints what is missing. It doesn't write anything.
 
 ## What counts as a security problem
 

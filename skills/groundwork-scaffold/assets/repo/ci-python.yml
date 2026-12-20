@@ -62,6 +62,6 @@ jobs:
           node-version: lts/*  # current Node.js LTS; match it locally
 
       # Fails the job on any high or critical finding.
-      # Run "npx vibepatrol explain <RULE_ID>" locally to see how to fix one.
+      # Run "npx vibepatrol@0.2.2 explain <RULE_ID>" locally to see how to fix one.
       - name: Scan for leaked keys and unsafe config
-        run: npx --yes vibepatrol@latest --fail-on high
+        run: npx --yes vibepatrol@0.2.2 --fail-on high

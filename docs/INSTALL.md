@@ -116,10 +116,10 @@ For every project, copy into `~/.agents/skills/` instead. If your agent reads sk
 Start your agent in an empty folder (or a repo with no docs) and say:
 
 ```
-I have an app idea
+I have an app idea, help me start it properly
 ```
 
-or run the `groundwork` skill. It asks for the idea, the depth (Quick, Standard or Full) and the mode (Guided or Express), then runs the phases. See [How it works](HOW-IT-WORKS.md).
+or run the `groundwork` skill. It asks for the idea, the depth (Quick, Standard or Full), the mode (Guided or Express) and the explain level (Beginner or Experienced), then runs the phases. See [How it works](HOW-IT-WORKS.md).
 
 ## Update
 

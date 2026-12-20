@@ -2,7 +2,7 @@
 
 The non-negotiable checklist every groundwork project gets. It is short on purpose: these are the mistakes that actually sink small projects (leaked keys, open databases, surprise bills), not a full audit.
 
-Each item has a stable id (`SB-01` to `SB-33`) so the threat model, the roadmap and code reviews can point at it. Where a check can be automated, the matching [vibepatrol](https://github.com/abdullahafaq/vibepatrol) rule id is listed, so `npx vibepatrol` catches it for you on every pull request.
+Each item has a stable id (`SB-01` to `SB-33`) so the threat model, the roadmap and code reviews can point at it. Where a check can be automated, the matching [vibepatrol](https://github.com/abdullahafaq/vibepatrol) rule id is listed, so `npx vibepatrol@0.2.2` catches it for you on every pull request.
 
 > [!NOTE]
 > A clean vibepatrol scan does not mean an app is secure. It means the most common beginner mistakes are not there. The items without a rule id still need a human (or a careful AI session) to check them.
@@ -15,7 +15,7 @@ Each item has a stable id (`SB-01` to `SB-33`) so the threat model, the roadmap 
 
 ## Secrets and configuration
 
-- [ ] **SB-01** **No secrets in source code.** API keys, passwords and tokens are read from environment variables on the server, never typed into a file. *How:* `process.env.ANTHROPIC_API_KEY` (Node) or `os.environ["ANTHROPIC_API_KEY"]` (Python). *vibepatrol:* `VP001`. **M0**
+- [ ] **SB-01** **No secrets in source code.** API keys, passwords and tokens are read from environment variables on the server, never typed into a file. *How:* `process.env.ANTHROPIC_API_KEY` (Node) or `os.environ["ANTHROPIC_API_KEY"]` (Python). *vibepatrol:* `VP001`, `VP015`, `VP016`. **M0**
 - [ ] **SB-02** **No secret behind a public prefix.** Variables starting with `NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, `REACT_APP_`, `PUBLIC_`, `NUXT_PUBLIC_` or `GATSBY_` are copied into the browser bundle, so anyone can read them. Only values that are safe to publish go there (a Supabase URL and anon or publishable key, an analytics site id). *vibepatrol:* `VP002`. **M0**
 - [ ] **SB-03** **`.env` files are git-ignored and never committed.** `.gitignore` covers `.env` and `.env.*` but keeps `.env.example`, which lists variable names with no values. *vibepatrol:* `VP003`, `VP011`. **M0**
 - [ ] **SB-04** **No key files in the repo.** No `*.pem`, `*.key`, `id_rsa`, `service-account*.json` or Firebase admin SDK JSON in the project folder unless it is git-ignored, and ideally not in the folder at all. *vibepatrol:* `VP014`. **M0**
@@ -30,7 +30,7 @@ Each item has a stable id (`SB-01` to `SB-33`) so the threat model, the roadmap 
 
 ## Authorisation and data access (what are you allowed to do?)
 
-- [ ] **SB-10** **Every database table has access rules.** On Supabase that means Row Level Security is enabled on every table with explicit policies, for example `create policy "own rows" on public.notes for all using (auth.uid() = user_id);`. On a custom backend, every query is scoped to the current user. *vibepatrol:* `VP005`. **M0**
+- [ ] **SB-10** **Every database table has access rules.** On Supabase that means Row Level Security is enabled on every table with explicit policies, for example `create policy "own rows" on public.notes for all using (auth.uid() = user_id);`. On a custom backend, every query is scoped to the current user. *vibepatrol:* `VP005`, `VP017`, `VP018`. **M0**
 - [ ] **SB-11** **Admin keys stay on the server.** The Supabase `service_role` (or secret) key, database admin URLs and similar bypass all access rules, so they never appear in browser code. *vibepatrol:* `VP006`. **M0**
 - [ ] **SB-12** **Firebase rules deny by default.** No `allow read, write: if true;` and no `".read": true` outside test mode. *vibepatrol:* `VP007`. **M0**
 - [ ] **SB-13** **Authorisation is checked on the server for every request.** Hiding a button in the UI is not a security control. Changing `/notes/41` to `/notes/42` in the address bar must not show someone else's note (this bug is called IDOR: insecure direct object reference).
@@ -59,7 +59,7 @@ Each item has a stable id (`SB-01` to `SB-33`) so the threat model, the roadmap 
 
 - [ ] **SB-25** **The lockfile is committed** (`package-lock.json`, `pnpm-lock.yaml`, `uv.lock`) and CI installs from it exactly (`npm ci`, `uv sync --locked`). **M0**
 - [ ] **SB-26** **Dependency updates are automated** with Dependabot or Renovate, and security updates are merged within a week.
-- [ ] **SB-27** **CI runs vibepatrol on every pull request** (`npx --yes vibepatrol@latest --fail-on high`) and `main` is protected: changes land through a pull request with green checks. **M0**
+- [ ] **SB-27** **CI runs vibepatrol on every pull request** (`npx --yes vibepatrol@0.2.2 --fail-on high`) and `main` is protected: changes land through a pull request with green checks. **M0**
 - [ ] **SB-28** **GitHub secret scanning and push protection are on.** They are free for public repositories and block most known key formats before they reach GitHub.
 
 ## Data and privacy
@@ -94,12 +94,16 @@ Each item has a stable id (`SB-01` to `SB-33`) so the threat model, the roadmap 
 | `VP012` | Weak or hardcoded auth secret | SB-06 |
 | `VP013` | Debug mode left on | SB-19 |
 | `VP014` | Private key or credentials file in the project | SB-04 |
+| `VP015` | Database URL with a password in it | SB-01 |
+| `VP016` | Hardcoded password | SB-01 |
+| `VP017` | Row Level Security policy with `USING (true)` | SB-10 |
+| `VP018` | ORM table without Row Level Security | SB-10 |
 
 Run it locally at any time:
 
 ```bash
-npx vibepatrol            # scan the current folder
-npx vibepatrol explain VP005   # plain-English walkthrough of one rule
+npx vibepatrol@0.2.2            # scan the current folder
+npx vibepatrol@0.2.2 explain VP005   # plain-English walkthrough of one rule
 ```
 
 ## The M0 minimum

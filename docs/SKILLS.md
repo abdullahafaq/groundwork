@@ -20,7 +20,7 @@ groundwork ships ten skills. `/groundwork` runs the seven phase skills in order.
 
 Every skill is self-contained: it carries its own `references/` and `assets/` and uses relative paths. The orchestrator offers three depths (Quick, Standard, Full) and two modes (Guided, Express). See [How it works](HOW-IT-WORKS.md#depth-and-mode).
 
-Every phase skill starts the same way: it reads `docs/HANDBOOK.md` for your explain level and mode (if there's no handbook yet, it creates one, starting at Beginner and Guided), reads the earlier documents, and only asks what they don't already answer. If an earlier document is missing, it says which one and offers to run that phase first.
+Every phase skill starts the same way: it reads `docs/HANDBOOK.md` for your depth, mode and explain level (if there's no handbook yet, it does not create one: it uses Standard, Guided and Beginner, and suggests running `/groundwork` first to set up the handbook), reads the earlier documents, and only asks what they don't already answer. If an earlier document is missing, it says which one and offers to run that phase first.
 
 ---
 
@@ -29,7 +29,7 @@ Every phase skill starts the same way: it reads `docs/HANDBOOK.md` for your expl
 **The orchestrator.** Runs the whole day zero, start to finish.
 
 - **Use it when** you have an idea and nothing else, you have a repo with no docs, or you started a run earlier and want to carry on.
-- **It asks** what you're building and who it's for, your explain level (Beginner or Experienced) and your mode (Guided or Express).
+- **It asks** what you're building and who it's for, the depth (Quick, Standard or Full), your mode (Guided or Express) and your explain level (Beginner or Experienced).
 - **It writes** `docs/HANDBOOK.md` and keeps it up to date, then runs each phase in order with an approval gate after each.
 - **It finishes** with a quick consistency review, a tree of everything created, the first roadmap task, and the prompt to start it.
 

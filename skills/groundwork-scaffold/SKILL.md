@@ -54,9 +54,9 @@ Keep what the generator made; never add a second linter. Defaults and commands a
 
 ## Step 5: Prove it runs
 
-Run in order and show each result: install, lint, typecheck, test, build, then `npx --yes vibepatrol@latest`. Start the dev server briefly, confirm it serves (for example `curl -I http://localhost:3000`), stop it. Fix failures in the setup and rerun. Never finish with a failing command or hide one: if it cannot be fixed, say what fails and why. For "files only" or "run them yourself", say you could not verify and list the commands.
+Run in order and show each result: install, lint, typecheck, test, build, then `npx --yes vibepatrol@0.2.2`. Start the dev server briefly, confirm it serves (for example `curl -I http://localhost:3000`), stop it. Fix failures in the setup and rerun. Never finish with a failing command or hide one: if it cannot be fixed, say what fails and why. For "files only" or "run them yourself", say you could not verify and list the commands.
 
-Offer, and add only on a yes, a local pre-commit hook `.git/hooks/pre-commit` running `npx --yes vibepatrol@latest --fail-on high --quiet`; it is local to this machine, not shared through git.
+Offer, and add only on a yes, a local pre-commit hook `.git/hooks/pre-commit` running `npx --yes vibepatrol@0.2.2 --fail-on high --quiet`; it is local to this machine, not shared through git.
 
 ## Done when
 

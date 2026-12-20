@@ -4,12 +4,31 @@ All notable changes to groundwork. The format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-21
+
+### Changed
+
+- The start phrase is now "I have an app idea, help me start it properly" everywhere.
+- The first-task prompt is "Read AGENTS.md, then do task M0.1 from docs/roadmap/ROADMAP.md." in the README, the docs and the phase diagram. The diagram file is renamed to `assets/groundwork-flow.svg`.
+- Every doc lists the same four opening questions in the skill's order: idea, depth, mode, explain level.
+- A phase skill run on its own no longer says it creates `docs/HANDBOOK.md`. It uses Standard, Guided and Beginner and suggests running `/groundwork` first.
+- vibepatrol is pinned to `0.2.2` in the CI templates, the `AGENTS.md` and infra templates, the threat model, the security baseline and the example.
+- The stack skill's Done when list now depends on depth: Quick writes only ADR 0002 and no `ARCHITECTURE.md`. The handbook and `AGENTS.md` templates mention `ARCHITECTURE.md` only if it exists.
+- The generator recipe has a PowerShell version for Windows.
+- `SECURITY.md` lists all three scripts and says the skills never commit or push.
+- `CONTRIBUTING.md` now matches the real skill length and section names.
+- Wording: the README and changelog no longer call depth a "mode".
+
+### Added
+
+- The security baseline rule map covers vibepatrol rules `VP015` to `VP018`.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added
 
 - Cross-agent packaging from one repository: a root `plugin.json` (Agent Plugins 1.0) for Codex, GitHub Copilot CLI, Grok Build and Antigravity, `.claude-plugin/` for Claude Code, `.agents/plugins/marketplace.json` for Codex, `.github/plugin/marketplace.json` for Copilot CLI, `.cursor-plugin/plugin.json` for Grok Build and `gemini-extension.json` for Gemini CLI. `npx skills add abdullahafaq/groundwork` covers OpenCode and many other agents.
-- Depth modes (Quick, Standard, Full) alongside Guided and Express.
+- Three depths (Quick, Standard, Full) alongside the two modes (Guided and Express).
 - Prompt-shaped roadmap tasks (Goal, Context, Constraints, Done when), one task per session.
 - The brief phase imports a specstarter `SPEC.md` when one exists.
 - `docs/INSTALL.md` with per-agent install, update, uninstall and troubleshooting.
@@ -41,6 +60,7 @@ First release. Laying the foundations.
 - A complete worked example in `examples/studybuddy`.
 - `scripts/validate.mjs`: zero-dependency checks for the plugin manifests, skill frontmatter, template paths, house style and relative links, run on every push.
 
-[Unreleased]: https://github.com/abdullahafaq/groundwork/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/abdullahafaq/groundwork/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/abdullahafaq/groundwork/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/abdullahafaq/groundwork/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/abdullahafaq/groundwork/releases/tag/v0.1.0

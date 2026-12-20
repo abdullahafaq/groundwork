@@ -19,12 +19,16 @@ Before it says anything, groundwork checks where you are and picks the first cas
 Asked one at a time:
 
 1. **"In a sentence or two, what are you building and who is it for?"** Answer in your own words. There's an example to copy the shape of.
-2. **How much should it explain?**
-   - **Beginner** (default): every term is explained the first time it comes up, and each step starts with one sentence on why it matters.
-   - **Experienced**: short and to the point. Explanations only if you ask.
+2. **How deep should it go?**
+   - **Standard** (default): about 30 minutes. Brief, Design, Stack, Security, Scaffold and Plan.
+   - **Quick**: about 10 minutes. A short PRD, the stack decision, `AGENTS.md` and a roadmap.
+   - **Full**: about an hour. Every phase, including infra.
 3. **How do you want to work?**
    - **Guided** (default): it stops after each phase so you can approve or change the result.
    - **Express**: it makes sensible assumptions, asks only questions it really can't answer for you, and shows you everything at the end. Every guess is listed under "Assumptions to check" so nothing is hidden.
+4. **How much should it explain?**
+   - **Beginner** (default): every term is explained the first time it comes up, and each step starts with one sentence on why it matters.
+   - **Experienced**: short and to the point. Explanations only if you ask.
 
 If a [specstarter](https://abdullahafaq.github.io/specstarter/) `SPEC.md` exists in the folder, the brief phase imports it instead of asking the same questions again.
 
@@ -32,7 +36,7 @@ Then it creates `docs/HANDBOOK.md`, which holds your settings and the status of 
 
 ## Depth and mode
 
-Two choices shape every run. They are stored in `docs/HANDBOOK.md`.
+Three choices shape every run: depth, mode and explain level. They are stored in `docs/HANDBOOK.md`.
 
 | Depth | What it produces |
 | --- | --- |
@@ -48,7 +52,7 @@ Two choices shape every run. They are stored in `docs/HANDBOOK.md`.
 ## 3. The seven phases
 
 <p align="center">
-  <img src="../assets/flow.svg" width="100%" alt="The seven phases in order: Brief, Design, Stack, Security, Infra, Scaffold and Plan, each writing one document, followed by task M1.1 of the roadmap.">
+  <img src="../assets/groundwork-flow.svg" width="100%" alt="The seven phases in order: Brief, Design, Stack, Security, Infra, Scaffold and Plan, each writing one document, followed by task M0.1 of the roadmap.">
 </p>
 
 | # | Phase | Reads | Writes | The big question |
@@ -59,11 +63,11 @@ Two choices shape every run. They are stored in `docs/HANDBOOK.md`.
 | 4 | Security | PRD, design, architecture | `docs/security/THREAT-MODEL.md` | What could go wrong, and what stops each thing? |
 | 5 | Infra | everything so far | `docs/infra/INFRA.md` | Where does it run, how does it get there, and what will it cost? |
 | 6 | Scaffold | everything so far | repo files, `AGENTS.md`, `CLAUDE.md` | Can someone clone this and have it install, lint, test and build? |
-| 7 | Plan | everything | `docs/roadmap/ROADMAP.md` | What are the milestones, and what is task M1.1? |
+| 7 | Plan | everything | `docs/roadmap/ROADMAP.md` | What are the milestones, and what is task M0.1? |
 
 Each phase follows the same pattern: read the earlier documents, ask only what they don't already answer, fill in the template, then stop at the approval gate. The questions always come with a recommended default and two or three options, so you can answer with one letter or just say "default".
 
-Roadmap tasks are shaped like prompts: Goal, Context, Constraints and Done when. Each runs in one session, for example "Do task M1.3 from docs/roadmap/ROADMAP.md".
+Roadmap tasks are shaped like prompts: Goal, Context, Constraints and Done when. Each runs in one session, for example "Read AGENTS.md, then do task M0.1 from docs/roadmap/ROADMAP.md".
 
 Every phase is also a skill you can run on its own. See [Skills](SKILLS.md).
 
@@ -112,7 +116,7 @@ After the last phase it runs a quick consistency review (the same checks as [`/g
 - the exact prompt to start it:
 
 ```
-Do task M1.1 from docs/roadmap/ROADMAP.md
+Read AGENTS.md, then do task M0.1 from docs/roadmap/ROADMAP.md.
 ```
 
 ## Why AGENTS.md matters

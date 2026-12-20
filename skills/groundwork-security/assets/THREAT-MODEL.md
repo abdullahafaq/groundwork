@@ -71,7 +71,7 @@ Ids refer to the security baseline (SB-01 to SB-33).
 - N/A, with reason: {{na_ids_and_reasons_or_none}}
 - Everything else is Planned. Items tagged M0 are tasks in milestone M0; the rest land by the end of M1.
 
-Once there is code, run `npx vibepatrol`. It catches the common mistakes above, and CI runs it on every pull request. A clean scan does not mean the app is secure.
+Once there is code, run `npx vibepatrol@0.2.2`. It catches the common mistakes above, and CI runs it on every pull request. A clean scan does not mean the app is secure.
 
 ## 11. Assumptions to check
 - [ ] {{assumption}}

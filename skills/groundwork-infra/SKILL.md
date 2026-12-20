@@ -32,7 +32,7 @@ Copy `assets/INFRA.md` to `docs/infra/INFRA.md`. Target length: two to three pag
 
 - **Environments:** local, preview and production. Preview has its own database or project and keys, never production's.
 - **Hosting:** one row per architecture component with the same names. Database in the same region as the app. Note plan terms that bite (commercial use, sleeping instances, pausing free databases).
-- **CI/CD:** the exact commands for this stack, identical to the scaffolded `.github/workflows/ci.yml`. The vibepatrol step is always blocking: `npx --yes vibepatrol@latest --fail-on high`. Say how to protect `main`.
+- **CI/CD:** the exact commands for this stack, identical to the scaffolded `.github/workflows/ci.yml`. The vibepatrol step is always blocking: `npx --yes vibepatrol@0.2.2 --fail-on high`. Say how to protect `main`.
 - **Database:** migrations as files in git, applied by a named tool, never by hand in production.
 - **Backups:** find out what the chosen plan really includes. If there is no restorable backup, say so plainly and add a scheduled export or an upgrade before real users. Always schedule a restore test (a backup never restored is a hope, not a backup).
 - **Cost, free-tier limits, spend caps, runbook:** follow the infra guide. Every service that can charge money gets a cap or an alert with its type stated.

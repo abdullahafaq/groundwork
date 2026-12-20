@@ -56,9 +56,9 @@ Gate points: project type, the stack in one line, where it is hosted, cost while
 
 ## Done when
 
-- [ ] `docs/architecture/ARCHITECTURE.md` (not in Quick) and ADRs 0001 and 0002 exist with no placeholders.
+- [ ] Standard and Full: `docs/architecture/ARCHITECTURE.md` and ADRs 0001 and 0002 exist with no placeholders. Quick: ADR 0002 exists with no placeholders, and no `ARCHITECTURE.md` was written.
 - [ ] AI projects document server-only calls, prompts, evals, cost per request and limits.
-- [ ] `docs/HANDBOOK.md` (if present) shows phase 3 and both ADRs under Key decisions.
+- [ ] `docs/HANDBOOK.md` (if present) shows phase 3 and the ADRs written under Key decisions.
 
 ## References
 

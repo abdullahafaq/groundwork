@@ -28,6 +28,22 @@ rsync -a --ignore-existing "$tmp/my-app/" ./   # copies without overwriting anyt
 rm -rf "$tmp"
 ```
 
+On Windows PowerShell, `mktemp` and `rsync` do not exist. Use the equivalent:
+
+```powershell
+$tmp = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName())
+New-Item -ItemType Directory -Path $tmp | Out-Null
+Push-Location $tmp; npx create-next-app@latest my-app --yes --skip-install --disable-git; Pop-Location
+# Copy without overwriting: -Recurse, and skip any file that already exists
+Get-ChildItem "$tmp/my-app" -Recurse -File -Force | ForEach-Object {
+  $dest = Join-Path (Get-Location) $_.FullName.Substring("$tmp/my-app".Length + 1)
+  if (-not (Test-Path $dest)) { New-Item -ItemType File -Path $dest -Force | Out-Null; Copy-Item $_.FullName $dest -Force }
+}
+Remove-Item $tmp -Recurse -Force
+```
+
+If neither shell fits, use your own file tools to copy the generated files across, skipping any path that already exists.
+
 Use the project's real slug from the PRD as the folder name so the package name is right. Skip the generator's own install and git steps if it has flags for that; install once at the end. After copying, list the files that already existed and were skipped, and merge them by hand (usually `.gitignore` and `README.md`).
 
 ## Lint, format, typecheck, test defaults
