@@ -2,7 +2,7 @@
 
 The non-negotiable checklist every groundwork project gets. It is short on purpose: these are the mistakes that actually sink small projects (leaked keys, open databases, surprise bills), not a full audit.
 
-Each item has a stable id (`SB-01` to `SB-33`) so the threat model, the roadmap and code reviews can point at it. Where a check can be automated, the matching [vibepatrol](https://github.com/abdullahafaq/vibepatrol) rule id is listed, so `npx vibepatrol@0.2.3` catches it for you on every pull request.
+Each item has a stable id (`SB-01` to `SB-33`) so the threat model, the roadmap and code reviews can point at it. Where a check can be automated, the matching [vibepatrol](https://github.com/abdullahafaq/vibepatrol) rule id is listed, so `npx vibepatrol@0.2.4` catches it for you on every pull request.
 
 > [!NOTE]
 > A clean vibepatrol scan does not mean an app is secure. It means the most common beginner mistakes are not there. The items without a rule id still need a human (or a careful AI session) to check them.
@@ -59,7 +59,7 @@ Each item has a stable id (`SB-01` to `SB-33`) so the threat model, the roadmap 
 
 - [ ] **SB-25** **The lockfile is committed** (`package-lock.json`, `pnpm-lock.yaml`, `uv.lock`) and CI installs from it exactly (`npm ci`, `uv sync --locked`). **M0**
 - [ ] **SB-26** **Dependency updates are automated** with Dependabot or Renovate, and security updates are merged within a week.
-- [ ] **SB-27** **CI runs vibepatrol on every pull request** (`npx --yes vibepatrol@0.2.3 --fail-on high`) and `main` is protected: changes land through a pull request with green checks. **M0**
+- [ ] **SB-27** **CI runs vibepatrol on every pull request** (`npx --yes vibepatrol@0.2.4 --fail-on high`) and `main` is protected: changes land through a pull request with green checks. **M0**
 - [ ] **SB-28** **GitHub secret scanning and push protection are on.** They are free for public repositories and block most known key formats before they reach GitHub.
 
 ## Data and privacy
@@ -102,8 +102,8 @@ Each item has a stable id (`SB-01` to `SB-33`) so the threat model, the roadmap 
 Run it locally at any time:
 
 ```bash
-npx vibepatrol@0.2.3            # scan the current folder
-npx vibepatrol@0.2.3 explain VP005   # plain-English walkthrough of one rule
+npx vibepatrol@0.2.4            # scan the current folder
+npx vibepatrol@0.2.4 explain VP005   # plain-English walkthrough of one rule
 ```
 
 ## The M0 minimum

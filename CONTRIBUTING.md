@@ -21,7 +21,7 @@ npm run validate
 | `npm run sync:check` | Fails if any copy differs from its source. |
 | `npm run validate` | Checks manifests, skill frontmatter, relative paths, house style and links. |
 
-CI runs all three, plus the version check and `npx skills add ./ --list`. On GitHub, problems show as annotations on the pull request.
+CI runs all three (`npm run validate` includes the version and vibepatrol pin checks), plus `npx skills add ./ --list`. On GitHub, problems show as annotations on the pull request.
 
 ## Versions
 

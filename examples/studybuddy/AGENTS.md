@@ -22,7 +22,7 @@ No new framework, database, service or big dependency without an ADR. Propose on
 | Lint | `npm run lint` |
 | Typecheck | `npm run typecheck` |
 | Build | `npm run build` |
-| Safety scan | `npx --yes vibepatrol@0.2.3` |
+| Safety scan | `npx --yes vibepatrol@0.2.4` |
 
 ## Repo map
 ```text

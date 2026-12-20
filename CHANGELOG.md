@@ -4,6 +4,14 @@ All notable changes to groundwork. The format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-21
+
+### Fixed
+
+- The roadmap template's first task prompt reads "Read AGENTS.md, then do task M0.1 from docs/roadmap/ROADMAP.md.", matching the skills and the course.
+- CONTRIBUTING says the version and vibepatrol pin checks run inside `npm run validate`.
+- vibepatrol is pinned to 0.2.4.
+
 ## [0.2.2] - 2026-12-21
 
 ### Added
@@ -82,7 +90,8 @@ First release. Laying the foundations.
 - A complete worked example in `examples/studybuddy`.
 - `scripts/validate.mjs`: zero-dependency checks for the plugin manifests, skill frontmatter, template paths, house style and relative links, run on every push.
 
-[Unreleased]: https://github.com/abdullahafaq/groundwork/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/abdullahafaq/groundwork/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/abdullahafaq/groundwork/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/abdullahafaq/groundwork/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/abdullahafaq/groundwork/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/abdullahafaq/groundwork/compare/v0.1.0...v0.2.0

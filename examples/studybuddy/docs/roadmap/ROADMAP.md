@@ -7,7 +7,7 @@ Milestone M0, next task M0.1.
 
 ## How to work a task
 Each task below is one small loop you can review in about five minutes.
-1. Start a fresh session. Say: "Do task M0.1 from docs/roadmap/ROADMAP.md."
+1. Start a fresh session. Say: "Read AGENTS.md, then do task M0.1 from docs/roadmap/ROADMAP.md."
 2. Plan: the agent lists the files it will change. Read it before it edits.
 3. Smallest change that meets Done when.
 4. Run lint, typecheck, tests and the app yourself.
@@ -49,7 +49,7 @@ Exit criteria:
 - **Done when:**
   - [ ] Two-factor is on for GitHub, Vercel, Supabase, Sentry, UptimeRobot and the owner's email.
   - [ ] Projects `studybuddy-staging` and `studybuddy-prod` exist in London, and `supabase start` runs locally.
-  - [ ] `.env.example` lists the six variables in the secrets plan with no values, and `npx --yes vibepatrol@0.2.3` is clean.
+  - [ ] `.env.example` lists the six variables in the secrets plan with no values, and `npx --yes vibepatrol@0.2.4` is clean.
 - **Serves:** SB-01, SB-02, SB-05, SB-11, SB-33 · **Depends on:** M0.1 · **Size:** M
 
 ### M0.3 Write the schema migration and seed data

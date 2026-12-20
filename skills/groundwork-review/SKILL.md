@@ -37,7 +37,7 @@ Check each document against `references/review-checklist.md`, which lists what e
 
 ## Step 4: Repo health (full)
 
-Read, do not run, unless the user agrees. Check `.gitignore`, secret-shaped values in tracked files (report as High, show only a masked fragment, never the full value, and say rotate first, clean history second), `.env.example` coverage, a committed lockfile, a CI workflow that installs, lints, typechecks, tests and builds, at least one test, a README that matches the scaffold, and dependency updates. Offer to run the project's test and lint commands or `npx --yes vibepatrol@0.2.3`; both need a yes because they install or execute code.
+Read, do not run, unless the user agrees. Check `.gitignore`, secret-shaped values in tracked files (report as High, show only a masked fragment, never the full value, and say rotate first, clean history second), `.env.example` coverage, a committed lockfile, a CI workflow that installs, lints, typechecks, tests and builds, at least one test, a README that matches the scaffold, and dependency updates. Offer to run the project's test and lint commands or `npx --yes vibepatrol@0.2.4`; both need a yes because they install or execute code.
 
 ## Step 5: Report
 

@@ -32,7 +32,7 @@ The app runs at {{local_url}}.
 | Typecheck | `{{typecheck_command}}` |
 | Format | `{{format_command}}` |
 | Build | `{{build_command}}` |
-| Safety scan | `npx vibepatrol@0.2.3` |
+| Safety scan | `npx vibepatrol@0.2.4` |
 
 ## Making a change
 
