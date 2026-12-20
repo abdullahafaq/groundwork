@@ -31,7 +31,7 @@ Plan terms that matter: {{commercial_use_sleeping_or_pausing_rules}}.
 | Typecheck | `{{typecheck_command}}` | Yes |
 | Test | `{{test_command}}` | Yes |
 | Build | `{{build_command}}` | Yes |
-| Safety scan | `npx --yes vibepatrol@0.2.2 --fail-on high` | Yes |
+| Safety scan | `npx --yes vibepatrol@0.2.3 --fail-on high` | Yes |
 | Preview deploy | {{host}} | No |
 | Production deploy | {{host}}, on merge to `main` | n/a |
 

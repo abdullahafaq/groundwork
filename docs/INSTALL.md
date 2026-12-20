@@ -84,10 +84,10 @@ gemini extensions install https://github.com/abdullahafaq/groundwork
 The extension is declared in `gemini-extension.json` and the skills in `skills/` are discovered automatically. To install a single skill instead:
 
 ```
-gemini skills install https://github.com/abdullahafaq/groundwork.git --path skills/groundwork --consent
+gemini skills install https://github.com/abdullahafaq/groundwork.git --path skills/groundwork-security --consent
 ```
 
-Repeat with another `--path` for each skill you want. The extension is simpler.
+Pick a phase skill that works on its own, like `groundwork-security`, `groundwork-review` or `groundwork-map`. Do not pick `skills/groundwork` alone: it is the orchestrator and hands each phase to the sibling `groundwork-*` skills, so it needs them installed too. Repeat with another `--path` for each skill you want. The extension is simpler.
 
 ## OpenCode and other agents
 

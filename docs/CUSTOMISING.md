@@ -49,11 +49,12 @@ The document templates are sources in `shared/` and are copied into the skills t
 | `shared/templates/AGENTS.md` | `AGENTS.md` |
 | `shared/templates/repo/` | the scaffold files: CI workflows, issue forms, PR template, `SECURITY.md`, `CONTRIBUTING.md`, `.editorconfig`, `.gitignore` and `.env.example` |
 
-Each template mixes three things:
+Each template mixes two things:
 
 - **Headings and tables**: the shape of the document. The skills keep these exactly, so add, remove or reorder sections here.
 - **`{{placeholders}}`**: the values the agent fills in.
-- **`<!-- guidance -->` comments**: instructions to the agent about what good looks like for that section. They're removed from the final document, so this is where to put your house rules ("every user story needs an acceptance criterion", "always include a GDPR section").
+
+Templates carry no `<!-- guidance -->` comments, and `npm run validate` fails if one appears: whatever is in a template lands in the user's project. Put guidance for the agent in the skill (`skills/<name>/SKILL.md`) or a file in `shared/reference/` instead. House rules such as "every user story needs an acceptance criterion" or "always include a GDPR section" go there, or become a visible section in the template itself.
 
 > [!WARNING]
 > Keep the phase names and status words in `shared/templates/HANDBOOK.md` (Not started, Draft, Approved, Skipped). The orchestrator reads them to know where to resume.
@@ -78,7 +79,7 @@ To make your team's stack the default, edit the entry for that project type. Kee
 A course fork is a good way to give every student the same professional starting point. A setup that works well:
 
 1. Set the stack you teach as the default for each project type you allow.
-2. Add your required sections to `shared/templates/PRD.md` and `shared/templates/DESIGN.md`, with a `<!-- guidance -->` comment explaining what you're looking for.
+2. Add your required sections to `shared/templates/PRD.md` and `shared/templates/DESIGN.md`, and say what you're looking for in the matching skill (`skills/groundwork-brief/SKILL.md` and `skills/groundwork-design/SKILL.md`).
 3. Add your course's rules to `shared/templates/AGENTS.md` (for example, "explain every new function in a comment" or "no packages outside this list"), so students' agents follow them too.
 4. Ask students to run `/groundwork` and hand in `docs/` with their first milestone.
 

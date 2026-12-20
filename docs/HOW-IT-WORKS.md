@@ -16,10 +16,10 @@ Before it says anything, groundwork checks where you are and picks the first cas
 
 ## 2. Opening questions
 
-Asked one at a time:
+Asked one at a time. After the first question there is one setup question with a recommended answer: **Standard, Guided, Beginner**, or **Quick, Express, Beginner**, or **Customise**. Choose Customise to get the three questions below.
 
 1. **"In a sentence or two, what are you building and who is it for?"** Answer in your own words. There's an example to copy the shape of.
-2. **How deep should it go?**
+2. **How deep should it go?** Quick suits a first or weekend project. Standard suits an app going to real users.
    - **Standard** (default): about 30 minutes. Brief, Design, Stack, Security, Scaffold and Plan.
    - **Quick**: about 10 minutes. A short PRD, the stack decision, `AGENTS.md` and a roadmap.
    - **Full**: about an hour. Every phase, including infra.
@@ -30,7 +30,7 @@ Asked one at a time:
    - **Beginner** (default): every term is explained the first time it comes up, and each step starts with one sentence on why it matters.
    - **Experienced**: short and to the point. Explanations only if you ask.
 
-If a [specstarter](https://abdullahafaq.github.io/specstarter/) `SPEC.md` exists in the folder, the brief phase imports it instead of asking the same questions again.
+If a [specstarter](https://abdullahafaq.github.io/specstarter/) `SPEC.md` exists in the folder, the brief phase imports it instead of asking the same questions again. Starting a fresh session before the scaffold phase keeps the output sharper: run `/groundwork` again and it resumes from `docs/HANDBOOK.md`.
 
 Then it creates `docs/HANDBOOK.md`, which holds your settings and the status of every phase.
 

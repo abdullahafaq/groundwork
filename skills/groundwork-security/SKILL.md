@@ -42,7 +42,7 @@ Copy `assets/THREAT-MODEL.md` to `docs/security/THREAT-MODEL.md`. Target length:
 
 Keep names identical to the design and architecture. If a mitigation changes the stack (for example adding a rate-limit service), tell the user, and if they agree update the architecture and write an ADR from `assets/ADR.md`. The infra phase reads the secrets and spend limit; the plan phase turns every Planned mitigation into a roadmap task, so write them as things that can become tasks.
 
-Close with the vibepatrol advice in the template: once there is code, run `npx vibepatrol@0.2.2`, and CI runs it on every pull request. Do not claim it makes the app secure.
+Close with the vibepatrol advice in the template: once there is code, run `npx vibepatrol@0.2.3`, and CI runs it on every pull request. Do not claim it makes the app secure.
 
 Write nothing else. Do not touch code, config or `.env` files.
 

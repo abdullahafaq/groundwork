@@ -66,7 +66,7 @@ The paths groundwork writes in a user's project (`docs/HANDBOOK.md`, `docs/produ
 
 ### Changing a template or the stack defaults
 
-- Keep the `{{placeholders}}` and the "Why pros do this" notes. They're what make the output teach.
+- Keep the `{{placeholders}}`, and keep templates lean: no `<!-- -->` guidance comments (the validator rejects them). Guidance belongs in the skill.
 - A new stack default in `shared/reference/stack-defaults.md` needs the reasons to pick it **and** when not to.
 - If a template changes shape, update `examples/studybuddy` so it still matches.
 

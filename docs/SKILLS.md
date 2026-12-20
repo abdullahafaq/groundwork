@@ -29,7 +29,7 @@ Every phase skill starts the same way: it reads `docs/HANDBOOK.md` for your dept
 **The orchestrator.** Runs the whole day zero, start to finish.
 
 - **Use it when** you have an idea and nothing else, you have a repo with no docs, or you started a run earlier and want to carry on.
-- **It asks** what you're building and who it's for, the depth (Quick, Standard or Full), your mode (Guided or Express) and your explain level (Beginner or Experienced).
+- **It asks** what you're building and who it's for, then one setup question with a recommended answer (Standard, Guided and Beginner, or Quick, Express and Beginner, or customise). Customising asks for the depth (Quick, Standard or Full), your mode (Guided or Express) and your explain level (Beginner or Experienced).
 - **It writes** `docs/HANDBOOK.md` and keeps it up to date, then runs each phase in order with an approval gate after each.
 - **It finishes** with a quick consistency review, a tree of everything created, the first roadmap task, and the prompt to start it.
 
@@ -67,7 +67,7 @@ See [How it works](HOW-IT-WORKS.md) for the full flow.
 
 - **Use it when** a project has a design and architecture but no threat model, or you want to know how to make a new app safe before building it.
 - **It asks** what personal data you store, who can do what, whether anything costs money per use (and the most you'd be OK losing in a bad month), whether you take payments, whether users can post content others see, and where your users are.
-- **It writes** `docs/security/THREAT-MODEL.md`: assets, actors, trust boundaries (Mermaid), a STRIDE table of 8 to 15 threats specific to your app with likelihood, impact and a concrete fix for each, the sign-in plan (a managed provider), who can read and write each entity (and where that's enforced, like database row level security), a secrets plan, input validation, privacy, abuse cases, rate limits and spend caps with real numbers, dependencies, logging, backups, and the full [security baseline](../shared/reference/security-baseline.md) as a checklist.
+- **It writes** `docs/security/THREAT-MODEL.md`: assets, actors, trust boundaries (Mermaid), a STRIDE table of 6 to 12 threats specific to your app with likelihood, impact and a concrete fix for each, the sign-in plan (a managed provider), who can read and write each entity (and where that's enforced, like database row level security), a secrets plan, input validation, privacy, abuse cases, rate limits and spend caps with real numbers, dependencies, logging, backups, and a baseline status listing which [security baseline](../shared/reference/security-baseline.md) items are done, not applicable or planned.
 - It recommends [vibepatrol](https://github.com/abdullahafaq/vibepatrol) to catch mistakes once you start building.
 
 ## `/groundwork-infra`

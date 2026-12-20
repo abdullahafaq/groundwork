@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>Start any software project the way a senior engineer would.</strong><br>
-  Ten Agent Skills that turn an idea into a brief, a design, a stack decision, a threat model, an infra plan, a roadmap of prompt-sized tasks and a healthy repo. Installs in Claude Code, Codex, Copilot CLI, Gemini CLI, Grok Build, Antigravity, OpenCode and more.
+  Ten Agent Skills that turn an idea into a brief, a design, a stack decision, a threat model, an infra plan, a roadmap of prompt-sized tasks and a healthy repo. Installs in Claude Code, Codex, Copilot CLI, Gemini CLI, Grok Build (formerly Cursor), Antigravity, OpenCode and more.
 </p>
 
 <p align="center">
@@ -58,12 +58,11 @@ Open your agent in an empty folder, or in a repo that has no docs yet, and say:
 I have an app idea, help me start it properly
 ```
 
-or run the `groundwork` skill directly. It asks four things first:
+or run the `groundwork` skill directly. It asks what you are building and who it is for, then one setup question with a recommended answer: Standard, Guided and Beginner, or Quick, Express and Beginner, or customise. If you customise, it asks three more things:
 
-1. What you are building and who it is for, in a sentence or two.
-2. How deep to go (Quick, Standard or Full).
-3. How hands-on you want to be (Guided or Express).
-4. How much to explain (Beginner or Experienced).
+1. How deep to go (Quick, Standard or Full). Quick suits a first or weekend project, Standard suits an app going to real users.
+2. How hands-on you want to be (Guided or Express).
+3. How much to explain (Beginner or Experienced).
 
 | Depth | What you get |
 | --- | --- |
@@ -76,7 +75,9 @@ or run the `groundwork` skill directly. It asks four things first:
 | **Guided** | Stops after each phase for your approval: approve, change, or skip. |
 | **Express** | Asks only what it must, keeps going, lists every assumption for you to check, then shows one combined summary at the end. It still asks before installs, `git init` and overwriting files. |
 
-If you already have a `SPEC.md` from [specstarter](https://abdullahafaq.github.io/specstarter/), the brief phase imports it instead of asking again. Progress is saved in `docs/HANDBOOK.md`, so you can stop and resume.
+If you already have a `SPEC.md` from [specstarter](https://abdullahafaq.github.io/specstarter/), the brief phase imports it instead of asking again. Progress is saved in `docs/HANDBOOK.md`, so you can stop and resume, and starting a fresh session before the scaffold phase keeps the output sharper.
+
+Using both tools: save specstarter's download as `SPEC.md` in the project folder first. The brief phase imports it, the scaffold phase merges its `AGENTS.md` with the one groundwork writes (and asks before changing yours), and groundwork's `docs/roadmap/ROADMAP.md` replaces the spec's T1, T2 task plan. Follow the roadmap (M0.1 first).
 
 When it finishes you get the first roadmap task as a prompt:
 

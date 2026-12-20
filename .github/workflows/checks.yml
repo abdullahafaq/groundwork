@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   checks:
-    name: Sync, validate, versions and install listing
+    name: Sync, validate and install listing
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -18,21 +18,7 @@ jobs:
           node-version: 26
       - name: Skills are in sync with shared sources
         run: npm run sync:check
-      - name: Validate manifests, skills, style and links
+      - name: Validate manifests, vibepatrol pins, skills, style and links
         run: npm run validate
-      - name: Manifest versions agree
-        run: |
-          node -e "
-          const fs = require('fs');
-          const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-          const files = ['package.json', 'plugin.json', '.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'gemini-extension.json'];
-          const versions = files.map((f) => [f, read(f).version]);
-          const gh = read('.github/plugin/marketplace.json');
-          gh.plugins.forEach((p) => versions.push(['.github/plugin/marketplace.json (' + p.name + ')', p.version]));
-          const expected = versions[0][1];
-          const bad = versions.filter(([, v]) => v !== expected);
-          versions.forEach(([f, v]) => console.log(v, f));
-          if (bad.length) { console.error('Version mismatch, expected ' + expected); process.exit(1); }
-          "
       - name: The skills CLI can list every skill
         run: npx --yes skills add ./ --list

@@ -118,7 +118,7 @@ Only email costs anything per call. The monthly spend limit is 30 pounds. Provid
 - N/A, with reason: SB-12 (no Firebase), SB-17 (no file uploads), SB-22 to SB-24 (no AI features).
 - Everything else is Planned. Items tagged M0 are tasks in milestone M0; the rest land by the end of M1.
 
-Once there is code, run `npx vibepatrol@0.2.2`. CI runs it on every pull request. A clean scan does not mean the app is secure.
+Once there is code, run `npx vibepatrol@0.2.3`. CI runs it on every pull request. A clean scan does not mean the app is secure.
 
 ## 11. Assumptions to check
 - [ ] Self-declared course enrolment is acceptable for the pilot.

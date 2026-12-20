@@ -1,5 +1,8 @@
 # Example: StudyBuddy
 
+> This is the **Full** depth showcase (every phase, a Postgres test suite, staging and production, error tracking).
+> It is not what **Quick** produces: Quick writes a short PRD, the stack ADR, `AGENTS.md` and a roadmap.
+
 A worked example of what groundwork leaves behind for one idea. Every planning document is here, filled in for a realistic project, so you can see exactly what you get before you run it on your own.
 
 StudyBuddy looks simple and is not. "Book a room" hides a race condition, a fairness problem, a privacy question and a surprise email bill, which is what a senior engineer spots on day zero and a beginner finds in week five.

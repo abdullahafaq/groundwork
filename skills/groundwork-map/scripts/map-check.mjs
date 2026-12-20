@@ -40,7 +40,15 @@ function checkLinks(file) {
   for (const match of text.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)) {
     const target = match[1].split("#")[0];
     if (!target || /^[a-z]+:/i.test(target) || target.includes("{{")) continue;
-    if (!existsSync(resolve(dirname(file), decodeURI(target)))) {
+    let path = target;
+    try {
+      path = decodeURI(target);
+    } catch {
+      // A literal % that is not an escape: use the link as written.
+    }
+    // A leading / means the project root, not the filesystem root.
+    const base = path.startsWith("/") ? root : dirname(file);
+    if (!existsSync(resolve(base, path.replace(/^\/+/, "")))) {
       errors.push(`${rel(file)}: link to ${match[1]} does not resolve`);
     }
   }

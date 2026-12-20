@@ -16,7 +16,7 @@ No, on purpose. It stops at a healthy, runnable skeleton (it installs, lints, te
 
 ### I don't know what a PRD, an ADR or a threat model is. Can I still use it?
 
-Yes, that's the point. At the **Beginner** explain level every term is explained in a few words the first time it comes up, each step starts with one sentence on why it matters, and every document has short "Why pros do this" notes. There's also a [glossary](../shared/reference/glossary.md).
+Yes, that's the point. At the **Beginner** explain level every term is explained in a few words the first time it comes up, each step starts with one sentence on why it matters, and the documents stay short and plain. There's also a [glossary](../shared/reference/glossary.md).
 
 ### What if I don't know the answer to a question?
 
@@ -24,7 +24,7 @@ Say "I don't know" or "default". Every question comes with a recommended option 
 
 ### Does it work with specstarter?
 
-Yes. If a specstarter `SPEC.md` is in the folder, the brief phase imports it instead of asking the same questions again.
+Yes. If a specstarter `SPEC.md` is in the folder, the brief phase imports it instead of asking the same questions again. Save the download as `SPEC.md`. specstarter's `AGENTS.md` and T1, T2 plan are merged and replaced by groundwork's `AGENTS.md` and its `ROADMAP.md` (M0.1 first), so follow the roadmap.
 
 ### How long does it take?
 

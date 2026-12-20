@@ -22,10 +22,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out the code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: lts/*  # current Node.js LTS; match it locally
           cache: npm
@@ -51,14 +51,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check out the code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: lts/*  # current Node.js LTS; match it locally
 
       # Fails the job on any high or critical finding.
-      # Run "npx vibepatrol@0.2.2 explain <RULE_ID>" locally to see how to fix one.
+      # Run "npx vibepatrol@0.2.3 explain <RULE_ID>" locally to see how to fix one.
       - name: Scan for leaked keys and unsafe config
-        run: npx --yes vibepatrol@0.2.2 --fail-on high
+        run: npx --yes vibepatrol@0.2.3 --fail-on high

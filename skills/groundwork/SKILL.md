@@ -29,11 +29,11 @@ Inspect before you speak. Take the first case that matches.
 ## Step 2: Opening questions (one per message)
 
 1. "In a sentence or two, what are you building and who is it for?" Give one example answer, no options. Skip if `SPEC.md` answers it.
-2. **Depth.** "How much do you need? A) Standard, about 30 minutes (recommended) B) Quick, about 10 minutes: a short PRD, the stack decision, AGENTS.md and a roadmap C) Full, about an hour: every phase". Recommend Quick for a throwaway experiment and Full for real users or real data.
-3. **Mode.** "Guided (recommended): I stop after each phase for your approval. Express: I assume sensible defaults, ask only what I must, and show everything at the end."
-4. **Explain level.** "Beginner (recommended): I explain each term. Experienced: short and to the point."
+2. **Setup.** "How should I run this? A) Standard, Guided, Beginner (recommended: about 30 minutes, I stop after each phase and explain each term) B) Quick, Express, Beginner (about 10 minutes, best for a first or weekend project) C) Customise: I ask depth, mode and explain level one at a time." A and B fill all three settings. For C ask these in turn, each with a default:
+   - **Depth:** Standard (about 30 minutes) suits an app going to real users. Quick (about 10 minutes: a short PRD, the stack decision, AGENTS.md and a roadmap) suits a first, weekend or throwaway project. Full (about an hour, every phase) suits real data or money.
+   - **Mode:** Guided (recommended) stops after each phase for approval. Express assumes sensible defaults, asks only what it must, and shows everything at the end. **Explain level:** Beginner (recommended) explains each term; Experienced is short.
 
-Then say the plan in four lines or fewer: which phases will run, that each writes one document, and that they can stop and resume by running groundwork again in this folder.
+Then say the plan in four lines or fewer: which phases will run, that each writes one document, and that they can stop and resume by running groundwork again in this folder (starting a fresh session before Scaffold keeps output sharper; the handbook carries everything over).
 
 ## Step 3: Create the handbook
 

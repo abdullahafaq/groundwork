@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "groundwork",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Start any software project the way a senior engineer would. Ten Agent Skills that turn an idea into a brief, design, stack decision, threat model, infra plan, prompt-shaped roadmap and a healthy repo with an AGENTS.md.",
   "author": { "name": "Abdullah Afaq", "url": "https://github.com/abdullahafaq" },
   "homepage": "https://github.com/abdullahafaq/groundwork",

@@ -35,7 +35,7 @@ Plan terms that matter: Vercel Hobby is for non-commercial use, so a university-
 | Typecheck | `npm run typecheck` | Yes |
 | Test | `npm test`, and `supabase test db` in a second job | Yes |
 | Build | `npm run build` | Yes |
-| Safety scan | `npx --yes vibepatrol@0.2.2 --fail-on high` | Yes |
+| Safety scan | `npx --yes vibepatrol@0.2.3 --fail-on high` | Yes |
 | Preview deploy | Vercel | No |
 | Production deploy | `deploy.yml`: migrate staging, migrate production, deploy | n/a |
 

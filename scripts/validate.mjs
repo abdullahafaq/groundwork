@@ -6,8 +6,9 @@
 //   npm run validate        (or: node scripts/validate.mjs)
 //
 // It checks these things and exits with code 1 if any of them fail:
-//   1. Plugin manifests: plugin.json, marketplace.json and package.json parse,
-//      have the fields Claude Code needs, and agree on name and version.
+//   1. Plugin manifests: every manifest (Claude Code, Codex, Copilot, Gemini, Grok
+//      Build, Antigravity) and package.json parse, agree on name and version, and
+//      point at folders that exist. Every vibepatrol@X.Y.Z pin uses one version.
 //   2. Skills: every skills/<folder>/SKILL.md follows the agentskills.io rules
 //      (name, description, allowed fields), stays short, and every assets/,
 //      references/ or scripts/ file it mentions exists inside the skill folder.
@@ -380,6 +381,53 @@ function checkManifests() {
     section.error('package.json', null, `version ${pkg.version} does not match plugin.json ${plugin.version}`);
   }
 
+  // The other agents' manifests must parse and carry the same name and version.
+  const expectedName = plugin?.name ?? pkg?.name;
+  const expectedVersion = plugin?.version ?? pkg?.version;
+  const sameAsPlugin = (relPath, data, label = relPath, entry = data) => {
+    if (expectedName && entry.name !== expectedName) {
+      section.error(relPath, null, `${label} name "${entry.name}" does not match "${expectedName}"`);
+    }
+    if (expectedVersion && entry.version !== expectedVersion) {
+      section.error(relPath, null, `${label} version ${entry.version} does not match ${expectedVersion}`);
+    }
+  };
+  for (const relPath of ['plugin.json', '.cursor-plugin/plugin.json', 'gemini-extension.json']) {
+    const data = loadJson(section, relPath);
+    if (data) sameAsPlugin(relPath, data);
+  }
+  const ghPath = '.github/plugin/marketplace.json';
+  const gh = loadJson(section, ghPath);
+  if (gh) {
+    if (!Array.isArray(gh.plugins) || gh.plugins.length === 0) {
+      section.error(ghPath, null, 'needs a non-empty "plugins" list');
+    } else {
+      for (const entry of gh.plugins) sameAsPlugin(ghPath, gh, `plugin "${entry.name}"`, entry);
+      for (const entry of gh.plugins) {
+        if (typeof entry.source === 'string' && entry.source.startsWith('.') && !isDirectory(join(ROOT, entry.source, 'skills'))) {
+          section.error(ghPath, null, `plugin "${entry.name}" source "${entry.source}" has no skills/ folder`);
+        }
+      }
+    }
+  }
+  const agentsPath = '.agents/plugins/marketplace.json';
+  const agents = loadJson(section, agentsPath);
+  if (agents) {
+    if (!Array.isArray(agents.plugins) || agents.plugins.length === 0) {
+      section.error(agentsPath, null, 'needs a non-empty "plugins" list');
+    } else {
+      for (const entry of agents.plugins) {
+        if (expectedName && entry.name !== expectedName) {
+          section.error(agentsPath, null, `plugin "${entry.name}" does not match "${expectedName}"`);
+        }
+        const path = entry.source?.path;
+        if (typeof path !== 'string' || !isDirectory(join(ROOT, path, 'skills'))) {
+          section.error(agentsPath, null, `plugin "${entry.name}" source path "${path}" has no skills/ folder`);
+        }
+      }
+    }
+  }
+
   if (plugin?.version && existsSync(join(ROOT, 'CHANGELOG.md'))) {
     const released = /^##\s+\[(\d+\.\d+\.\d+[^\]]*)\]/m.exec(read('CHANGELOG.md'));
     if (!released) {
@@ -390,6 +438,32 @@ function checkManifests() {
   }
 
   section.summary = plugin?.name && plugin?.version ? `${plugin.name} ${plugin.version}` : '';
+  return section;
+}
+
+// vibepatrol is pinned (vibepatrol@X.Y.Z) in templates, skills and docs. Every pin must agree,
+// so a version bump cannot leave a stale one behind. CHANGELOG.md is history and is skipped.
+function checkPins(files) {
+  const section = new Section('vibepatrol pins');
+  const seen = new Map();
+  for (const file of files) {
+    if (file === 'CHANGELOG.md' || file === 'scripts/validate.mjs' || !isTextFile(file)) continue;
+    read(file).split(/\r?\n/).forEach((text, index) => {
+      for (const match of text.matchAll(/vibepatrol@(\d+\.\d+\.\d+[0-9A-Za-z.-]*)/g)) {
+        if (!seen.has(match[1])) seen.set(match[1], []);
+        seen.get(match[1]).push({ file, line: index + 1 });
+      }
+    });
+  }
+  if (seen.size > 1) {
+    const [newest] = [...seen.keys()].sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+    for (const [version, places] of seen) {
+      if (version === newest) continue;
+      for (const { file, line } of places) section.error(file, line, `pins vibepatrol@${version} but ${newest} is used elsewhere`);
+    }
+  }
+  const total = [...seen.values()].reduce((sum, places) => sum + places.length, 0);
+  section.summary = seen.size === 1 ? `${total} pins, all ${[...seen.keys()][0]}` : `${total} pins`;
   return section;
 }
 
@@ -688,6 +762,7 @@ function main() {
 
   const sections = [
     checkManifests(),
+    checkPins(files),
     checkSkills().section,
     checkSharedCopies(),
     checkTemplates(files),

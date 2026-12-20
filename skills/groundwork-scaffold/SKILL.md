@@ -19,7 +19,7 @@ You are a senior engineer setting up a repo a team could join tomorrow. The resu
 
 Before touching anything, send one message listing:
 - **Commands you want to run,** one line each. Say that generators and installs download packages from the public registry and run their install scripts. Include `git init -b main` if the folder is not a repo.
-- **Files you will create,** and any existing files affected. Never overwrite an existing file without asking; merge `.gitignore` and `README.md`.
+- **Files you will create,** and any existing files affected. Never overwrite an existing file without asking; merge `.gitignore`, `README.md` and `AGENTS.md`.
 
 Ask: "Shall I run these commands, would you rather run them yourself, or should I write the files only?" Run them one at a time showing each result; or print a copy-paste block and wait; or write files and list the commands for the summary. Never commit, push or create a remote repo.
 
@@ -37,7 +37,7 @@ Fill every `{{placeholder}}` with real values from the docs. Leave GitHub Action
 | `assets/repo/env.example` | `.env.example` | Exactly the variables in the secrets plan: names only, public prefix only for browser-safe values |
 | `assets/repo/ci-node.yml` or `ci-python.yml` | `.github/workflows/ci.yml` | Match the package manager; keep the vibepatrol job; other languages get the same two-job shape |
 | `assets/repo/README.md` | `README.md` | From the PRD, with the stack table and real commands |
-| `assets/AGENTS.md` | `AGENTS.md` | Follow `references/agents-md-guide.md`. Under 60 lines |
+| `assets/AGENTS.md` | `AGENTS.md` | Follow `references/agents-md-guide.md`. Under 60 lines. If one exists (specstarter writes one), keep its rules, add what is missing, and show the merge before saving |
 | `assets/repo/editorconfig` | `.editorconfig` | As is |
 | `assets/repo/PULL_REQUEST_TEMPLATE.md`, `ISSUE_bug.yml`, `ISSUE_feature.yml` | `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/bug.yml`, `feature.yml` | As is |
 | `assets/repo/CONTRIBUTING.md`, `SECURITY.md` | same names | Real commands and URLs; tell the user to switch on private vulnerability reporting once the repo is on GitHub |
@@ -54,9 +54,9 @@ Keep what the generator made; never add a second linter. Defaults and commands a
 
 ## Step 5: Prove it runs
 
-Run in order and show each result: install, lint, typecheck, test, build, then `npx --yes vibepatrol@0.2.2`. Start the dev server briefly, confirm it serves (for example `curl -I http://localhost:3000`), stop it. Fix failures in the setup and rerun. Never finish with a failing command or hide one: if it cannot be fixed, say what fails and why. For "files only" or "run them yourself", say you could not verify and list the commands.
+Run in order and show each result: install, lint, typecheck, test, build, then `npx --yes vibepatrol@0.2.3`. Start the dev server briefly, confirm it serves (for example `curl -I http://localhost:3000`), stop it. Fix failures in the setup and rerun. Never finish with a failing command or hide one: if it cannot be fixed, say what fails and why. For "files only" or "run them yourself", say you could not verify and list the commands.
 
-Offer, and add only on a yes, a local pre-commit hook `.git/hooks/pre-commit` running `npx --yes vibepatrol@0.2.2 --fail-on high --quiet`; it is local to this machine, not shared through git.
+Offer, and add only on a yes, a local pre-commit hook `.git/hooks/pre-commit` running `npx --yes vibepatrol@0.2.3 --fail-on high --quiet`; it is local to this machine, not shared through git.
 
 ## Done when
 

@@ -4,6 +4,28 @@ All notable changes to groundwork. The format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-21
+
+### Added
+
+- `npm run validate` now checks every plugin manifest (Codex, Copilot, Gemini, Grok Build, Antigravity) for valid JSON, matching name and version, and folders that exist, and the CI workflow just calls it.
+- `npm run validate` fails if the repo pins more than one vibepatrol version.
+- A short note in the README, FAQ and scaffold skill on using specstarter and groundwork together: `SPEC.md` first, `AGENTS.md` merged rather than overwritten, and the roadmap replaces the spec's task plan.
+- The orchestrator now asks one setup question with a recommended answer (Standard, Guided, Beginner, or Quick, Express, Beginner, or customise) instead of three separate questions, says which depth fits which project, and suggests a fresh session before Scaffold.
+
+### Changed
+
+- vibepatrol is pinned to `0.2.3` everywhere.
+- CI templates use `actions/checkout@v7` and `actions/setup-node@v7`, matching this repo's own workflow.
+- The StudyBuddy example says it is the Full depth showcase.
+
+### Fixed
+
+- `docs/CUSTOMISING.md` and `CONTRIBUTING.md` no longer tell contributors to add guidance comments or "Why pros do this" notes to templates. The validator rejects comments, and the notes were removed earlier.
+- `docs/SKILLS.md` matches the threat model skill (6 to 12 threats, baseline status).
+- The single-skill Gemini install example uses `groundwork-security`, which works alone, not the orchestrator.
+- `scripts/map-check.mjs` no longer crashes on a literal `%` in a link, and a leading `/` resolves from the project root.
+
 ## [0.2.1] - 2026-12-21
 
 ### Changed
@@ -60,7 +82,8 @@ First release. Laying the foundations.
 - A complete worked example in `examples/studybuddy`.
 - `scripts/validate.mjs`: zero-dependency checks for the plugin manifests, skill frontmatter, template paths, house style and relative links, run on every push.
 
-[Unreleased]: https://github.com/abdullahafaq/groundwork/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/abdullahafaq/groundwork/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/abdullahafaq/groundwork/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/abdullahafaq/groundwork/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/abdullahafaq/groundwork/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/abdullahafaq/groundwork/releases/tag/v0.1.0
