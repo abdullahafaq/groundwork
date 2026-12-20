@@ -48,7 +48,7 @@ We build StudyBuddy with:
 - One repository, one deploy target, one database. Fewer moving parts than any alternative considered.
 - Because the publishable (anon) key is public by design, anyone can call the Supabase API directly. RLS is therefore not
   optional: every table gets RLS and policies in the same migration that creates it, with pgTAP tests. `AGENTS.md` makes this a
-  hard rule, and vibeguard rule `VG005` checks it in CI.
+  hard rule, and vibepatrol rule `VP005` checks it in CI.
 - The owner has to learn some SQL. That is a deliberate trade: the most important rules (no overlaps, booking limits, who sees
   what) are expressed once, in the database, instead of being scattered through app code.
 - Vendor lock-in is moderate. Supabase is standard Postgres, so the schema and data move with `pg_dump`; Supabase Auth and

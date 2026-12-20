@@ -55,7 +55,7 @@ Propose one instead: write it with status "Proposed" and ask.
 | Typecheck       | `{{typecheck_command}}`  |
 | Format          | `{{format_command}}`     |
 | Build           | `{{build_command}}`      |
-| Safety scan     | `npx --yes vibeguard@latest` |
+| Safety scan     | `npx --yes vibepatrol@latest` |
 
 Run test, lint and typecheck before saying a task is finished. If any fail, fix them or say clearly that they fail.
 

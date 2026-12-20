@@ -36,7 +36,7 @@ In Express mode, use the defaults and record them under "Assumptions to check".
 ## Build the roadmap
 
 1. **Milestones.**
-   - **M0 Walking skeleton:** deployed to production, CI green (including the vibeguard scan), preview deploys on, secrets in the host, every baseline item tagged M0 done, spend caps set. Usually also: sign-in works and the main screen renders empty. No features.
+   - **M0 Walking skeleton:** deployed to production, CI green (including the vibepatrol scan), preview deploys on, secrets in the host, every baseline item tagged M0 done, spend caps set. Usually also: sign-in works and the main screen renders empty. No features.
    - **M1 MVP:** every Must story in the PRD, every remaining baseline item, empty, loading and error states for MVP screens, a restored backup, the success metric being measured.
    - **M2 and M3:** short bullet lists from Should and Could stories. Do not break them into tasks yet.
    Each milestone has a one-sentence goal and exit criteria as checkboxes.
@@ -85,7 +85,7 @@ Do not write application code in this phase.
 ## Done when
 
 - [ ] M0 to M3 each have a one-sentence goal; M0 and M1 have checkbox exit criteria.
-- [ ] M0 is a walking skeleton: deployed, CI green with the vibeguard scan, secrets in the host, M0 baseline items and spend caps done. No features.
+- [ ] M0 is a walking skeleton: deployed, CI green with the vibepatrol scan, secrets in the host, M0 baseline items and spend caps done. No features.
 - [ ] M0 and M1 together have 10 to 20 tasks, each half a day or less, each with acceptance criteria, refs, dependencies and labels.
 - [ ] Every Must story maps to a task, every Planned mitigation maps to a task, and no non-goal appears.
 - [ ] `M0.1` can be started today.

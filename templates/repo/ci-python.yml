@@ -2,7 +2,7 @@
 #
 # Two jobs run side by side:
 #   checks     install, lint, format check, typecheck, test (the same commands you run locally)
-#   vibeguard  scans for leaked keys, open databases and other common mistakes
+#   vibepatrol  scans for leaked keys, open databases and other common mistakes
 #
 # Both must pass before a pull request is merged (turn that on in
 # Settings > Branches or Settings > Rules for the main branch).
@@ -57,21 +57,21 @@ jobs:
       - name: Test
         run: uv run pytest
 
-  vibeguard:
-    name: Safety scan (vibeguard)
+  vibepatrol:
+    name: Safety scan (vibepatrol)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Check out the code
         uses: actions/checkout@v5
 
-      # vibeguard is a Node tool, so it needs Node even in a Python project.
+      # vibepatrol is a Node tool, so it needs Node even in a Python project.
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
           node-version: lts/*  # current Node.js LTS; match it locally
 
       # Fails the job on any high or critical finding.
-      # Run "npx vibeguard explain <RULE_ID>" locally to see how to fix one.
+      # Run "npx vibepatrol explain <RULE_ID>" locally to see how to fix one.
       - name: Scan for leaked keys and unsafe config
-        run: npx --yes vibeguard@latest --fail-on high
+        run: npx --yes vibepatrol@latest --fail-on high

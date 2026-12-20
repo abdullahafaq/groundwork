@@ -8,7 +8,7 @@
 **Current milestone:** M0 · **Next task:** M0.1 Deploy the skeleton with a health check and error tracking
 
 The files from groundwork's scaffold phase are in place: the Next.js app runs locally, lint, typecheck and the example test pass,
-and `ci.yml` runs them plus vibeguard on every pull request. Nothing is deployed yet.
+and `ci.yml` runs them plus vibepatrol on every pull request. Nothing is deployed yet.
 
 > **Why pros do this:** a big project is finished one small, testable step at a time. Small tasks with clear "done" criteria
 > stop you (and your AI assistant) from wandering off, and make it obvious when something is actually finished.
@@ -46,7 +46,7 @@ net in place before any feature exists.
 **Exit criteria**
 
 - [ ] The app is live at `https://studybuddy.example` and loads over HTTPS.
-- [ ] CI runs install, lint, typecheck, test, build, the vibeguard scan and the database tests on every pull request, and is green on `main`.
+- [ ] CI runs install, lint, typecheck, test, build, the vibepatrol scan and the database tests on every pull request, and is green on `main`.
 - [ ] Every pull request gets a preview deploy that uses the staging database.
 - [ ] Merging to `main` migrates staging, then production, then deploys production, with no manual steps.
 - [ ] Secrets are in Vercel and GitHub settings, not in the repo. `.env.example` is up to date.
@@ -83,7 +83,7 @@ net in place before any feature exists.
   - [ ] `supabase init` is committed (`supabase/config.toml`) and `supabase start` runs locally.
   - [ ] `.env.example` lists exactly `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `APP_URL`, `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_AUTH_TOKEN`, each with a one-line comment and no values.
   - [ ] Vercel Production env vars hold production values; Preview env vars hold staging values; the service role key is marked Sensitive in both.
-  - [ ] `npx --yes vibeguard@latest` reports no findings locally.
+  - [ ] `npx --yes vibepatrol@latest` reports no findings locally.
 - **Issue:** not created yet
 
 #### M0.3 Schema migration and seed data
@@ -266,7 +266,7 @@ Everything a pilot student needs, nothing more.
   - [ ] **Delete my account** explains what is deleted, requires typing `DELETE`, then deletes the auth user and signs out.
   - [ ] `src/server/supabase/admin.ts` starts with `import "server-only"`, reads `SUPABASE_SERVICE_ROLE_KEY`, and is imported only by the account action (checked by a search in review).
   - [ ] After deletion, SQL confirms no rows remain for that user id in any table.
-  - [ ] vibeguard reports no findings.
+  - [ ] vibepatrol reports no findings.
 - **Issue:** not created yet
 
 #### M1.8 States, accessibility pass and staging hallway test

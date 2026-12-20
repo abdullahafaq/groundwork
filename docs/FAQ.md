@@ -60,7 +60,7 @@ It asks before running any installer or project generator, before `git init`, be
 
 ### Will it put my API keys anywhere?
 
-No. groundwork never writes a real secret into a file. Secrets go in `.env` (which the scaffold git-ignores), `.env.example` only has placeholders, and `AGENTS.md` tells every future agent the same rules. The scaffold also adds [vibeguard](https://github.com/abdullahafaq/vibeguard) to CI to catch leaked keys and similar mistakes.
+No. groundwork never writes a real secret into a file. Secrets go in `.env` (which the scaffold git-ignores), `.env.example` only has placeholders, and `AGENTS.md` tells every future agent the same rules. The scaffold also adds [vibepatrol](https://github.com/abdullahafaq/vibepatrol) to CI to catch leaked keys and similar mistakes.
 
 ### Does it send my idea anywhere?
 

@@ -58,7 +58,7 @@ anyone copying files by hand.
 
 ```mermaid
 flowchart LR
-    PR["Pull request"] --> APP["ci.yml / app: install, lint, typecheck, test, build, vibeguard"]
+    PR["Pull request"] --> APP["ci.yml / app: install, lint, typecheck, test, build, vibepatrol"]
     PR --> DB["ci.yml / db: supabase start, supabase test db"]
     PR --> PV["Vercel preview deploy (staging database)"]
     APP --> M{"Review, then merge to main"}
@@ -76,7 +76,7 @@ flowchart LR
 | Typecheck | `npm run typecheck` | Yes |
 | Test | `npm test` | Yes |
 | Build | `npm run build` (with placeholder public env values) | Yes |
-| Safety scan | `npx --yes vibeguard@latest --fail-on high` | Yes |
+| Safety scan | `npx --yes vibepatrol@latest --fail-on high` | Yes |
 | Database tests | `supabase start` then `supabase test db` (pgTAP tests in `supabase/tests/`) | Yes |
 | Preview deploy | Vercel Git integration | No, but click through it before merging |
 | Migrate staging | `supabase link --project-ref "$STAGING_PROJECT_REF"` then `supabase db push` | n/a (runs after merge) |
@@ -199,9 +199,9 @@ simplest spend cap there is.
    secret key (or roll the service role key on older projects), put it in Vercel's Production env vars, redeploy, then revoke
    the old one. Do the same for any other leaked secret using the table in the [threat model](../security/THREAT-MODEL.md#8-secrets-plan).
 2. Check Supabase logs for activity you did not cause: unexpected deletes, admin API calls, large reads.
-3. Remove the key from the code. If it was committed, follow [I leaked a key](https://github.com/abdullahafaq/vibeguard/blob/main/docs/I-LEAKED-A-KEY.md)
+3. Remove the key from the code. If it was committed, follow [I leaked a key](https://github.com/abdullahafaq/vibepatrol/blob/main/docs/I-LEAKED-A-KEY.md)
    to clean history. Rotating matters more than cleaning: assume anything that reached GitHub has been copied.
-4. Find out how it got past CI (vibeguard runs on every pull request) and add whatever check was missing.
+4. Find out how it got past CI (vibepatrol runs on every pull request) and add whatever check was missing.
 
 ### Restore the database
 

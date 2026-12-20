@@ -78,7 +78,7 @@ Read, do not run, unless the user agrees. Check:
 - README says what it is and how to run it, and the commands match the scaffold.
 - Dependency updates are configured (Dependabot, Renovate or similar).
 
-Optionally offer to run the project's test and lint commands, or the safety scanner `npx --yes vibeguard@latest`. Both need the
+Optionally offer to run the project's test and lint commands, or the safety scanner `npx --yes vibepatrol@latest`. Both need the
 user's yes first, because they install or execute code.
 
 ## Step 5: Report

@@ -40,7 +40,7 @@ Work through the template section by section. Keep the numbered headings (the st
 
 1. **Environments.** Local, preview and production, always. Preview deploys per pull request if the host supports them (Vercel, Netlify and Cloudflare Pages do on their free plans; check others). Preview must use a separate database or project and separate keys, never production ones.
 2. **Hosting.** One row per component in ARCHITECTURE.md. Same names. Put the database in the same region as the app. Note plan terms that matter (commercial use, sleeping free instances, pausing free databases).
-3. **CI/CD.** Use the pipeline from the template and fill in the exact commands for this stack. They must match what the scaffold phase puts in `.github/workflows/ci.yml` (see `${CLAUDE_PLUGIN_ROOT}/templates/repo/ci-node.yml` and `${CLAUDE_PLUGIN_ROOT}/templates/repo/ci-python.yml`). The vibeguard scan is always a blocking step: `npx --yes vibeguard@latest --fail-on high`. Include how to protect `main`.
+3. **CI/CD.** Use the pipeline from the template and fill in the exact commands for this stack. They must match what the scaffold phase puts in `.github/workflows/ci.yml` (see `${CLAUDE_PLUGIN_ROOT}/templates/repo/ci-node.yml` and `${CLAUDE_PLUGIN_ROOT}/templates/repo/ci-python.yml`). The vibepatrol scan is always a blocking step: `npx --yes vibepatrol@latest --fail-on high`. Include how to protect `main`.
 4. **Database.** Migrations as files in git, applied by a command, never by hand in production. Name the tool (Supabase CLI, Drizzle Kit, Alembic, Prisma Migrate).
 5. **Backups and restore.** Find out what the chosen plan actually includes. If the free plan has no restorable backups, say so plainly and add a scheduled export (for example a nightly `pg_dump` from a GitHub Action to private storage) or recommend upgrading before real users arrive. Always add a restore test as a task for M1 ("A backup you have never restored is a hope, not a backup").
 6. **Observability.** Error tracking (Sentry by default per stack-defaults), an uptime check, and the host's logs. Remind the user not to send personal data to these tools.
@@ -52,7 +52,7 @@ Work through the template section by section. Keep the numbered headings (the st
    - auto-reload off (or small) for prepaid AI credits.
    Be explicit when a provider cannot hard-stop spending (AWS Budgets and Google Cloud budgets alert but do not stop charges on their own). Repeat the in-app limits from the threat model.
 10. **Domains, DNS and HTTPS.** Registrar with two-factor login and auto-renew, DNS records, automatic HTTPS, and SPF, DKIM and DMARC if the app sends email.
-11. **Runbook.** Fill the four scenarios with real steps for this host and database: where the rollback button is, where to rotate each key, how to restore. Link the key-leak scenario to the vibeguard [I leaked a key](https://github.com/abdullahafaq/vibeguard/blob/main/docs/I-LEAKED-A-KEY.md) guide.
+11. **Runbook.** Fill the four scenarios with real steps for this host and database: where the rollback button is, where to rotate each key, how to restore. Link the key-leak scenario to the vibepatrol [I leaked a key](https://github.com/abdullahafaq/vibepatrol/blob/main/docs/I-LEAKED-A-KEY.md) guide.
 12. **When to revisit.** Concrete triggers (users, database size, monthly spend, first paying customer).
 
 ### Never invent numbers
@@ -78,7 +78,7 @@ Do not create accounts, change provider settings, buy domains or run deploy comm
 
 - [ ] Local, preview and production are described, and preview never uses production data or keys.
 - [ ] Every component in ARCHITECTURE.md has a hosting row with the same name.
-- [ ] The CI/CD table lists real commands for this stack, including the blocking vibeguard step.
+- [ ] The CI/CD table lists real commands for this stack, including the blocking vibepatrol step.
 - [ ] Backups say what the plan really includes, and a restore test is scheduled.
 - [ ] The cost table has 0, 100 and 10,000 user columns, written assumptions, and sources or "estimate" labels.
 - [ ] Every service that can charge money has a cap or an alert, with its type (hard cap, alert only, prepaid) stated.

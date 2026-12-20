@@ -66,7 +66,7 @@ See [How it works](HOW-IT-WORKS.md) for the full flow.
 - **Use it when** a project has a design and architecture but no threat model, or you want to know how to make a new app safe before building it.
 - **It asks** what personal data you store, who can do what, whether anything costs money per use (and the most you'd be OK losing in a bad month), whether you take payments, whether users can post content others see, and where your users are.
 - **It writes** `docs/security/THREAT-MODEL.md`: assets, actors, trust boundaries (Mermaid), a STRIDE table of 8 to 15 threats specific to your app with likelihood, impact and a concrete fix for each, the sign-in plan (a managed provider), who can read and write each entity (and where that's enforced, like database row level security), a secrets plan, input validation, privacy, abuse cases, rate limits and spend caps with real numbers, dependencies, logging, backups, and the full [security baseline](../reference/security-baseline.md) as a checklist.
-- It recommends [vibeguard](https://github.com/abdullahafaq/vibeguard) to catch mistakes once you start building.
+- It recommends [vibepatrol](https://github.com/abdullahafaq/vibepatrol) to catch mistakes once you start building.
 
 ## `/groundwork-infra`
 
@@ -82,7 +82,7 @@ See [How it works](HOW-IT-WORKS.md) for the full flow.
 
 - **Use it when** the plan is ready and you want a repo that installs, lints, tests and builds, before any features exist.
 - **It asks** which licence you want, and whether it should run the setup commands, let you run them yourself, or write the files only. Nothing is installed or generated without your yes. If you say yes, it uses the stack's official generator and layers the professional files on top.
-- **It writes** `README.md` (filled in from your PRD), `LICENSE`, `.gitignore`, `.env.example`, `.editorconfig`, lint and format config for your stack, a test setup with one passing example test, `.github/workflows/ci.yml` (install, lint, typecheck, test, build, plus a [vibeguard](https://github.com/abdullahafaq/vibeguard) step), `.github/PULL_REQUEST_TEMPLATE.md`, issue forms for bugs and features, `.github/dependabot.yml`, `CONTRIBUTING.md`, `SECURITY.md`, an `AGENTS.md` filled with your real stack, commands and rules, and a `CLAUDE.md` that points to it. It can also add an optional pre-commit hook.
+- **It writes** `README.md` (filled in from your PRD), `LICENSE`, `.gitignore`, `.env.example`, `.editorconfig`, lint and format config for your stack, a test setup with one passing example test, `.github/workflows/ci.yml` (install, lint, typecheck, test, build, plus a [vibepatrol](https://github.com/abdullahafaq/vibepatrol) step), `.github/PULL_REQUEST_TEMPLATE.md`, issue forms for bugs and features, `.github/dependabot.yml`, `CONTRIBUTING.md`, `SECURITY.md`, an `AGENTS.md` filled with your real stack, commands and rules, and a `CLAUDE.md` that points to it. It can also add an optional pre-commit hook.
 - It ends with the exact commands to install, run, test and lint, and checks they work.
 
 ## `/groundwork-plan`

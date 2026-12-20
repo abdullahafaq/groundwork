@@ -1,6 +1,6 @@
 ---
 name: groundwork-security
-description: Use when a project has a design and architecture but no threat model yet, or when the user asks how to make a new app secure before building it. Runs phase 4 of groundwork. Walks a beginner through a lightweight STRIDE threat model (assets, actors, trust boundaries, threats with mitigations, auth and authorisation plan, secrets plan, privacy, abuse cases, rate limits and spend caps) and writes docs/security/THREAT-MODEL.md, ending with the groundwork security baseline as a checklist mapped to vibeguard rules. Can run on its own or as part of /groundwork.
+description: Use when a project has a design and architecture but no threat model yet, or when the user asks how to make a new app secure before building it. Runs phase 4 of groundwork. Walks a beginner through a lightweight STRIDE threat model (assets, actors, trust boundaries, threats with mitigations, auth and authorisation plan, secrets plan, privacy, abuse cases, rate limits and spend caps) and writes docs/security/THREAT-MODEL.md, ending with the groundwork security baseline as a checklist mapped to vibepatrol rules. Can run on its own or as part of /groundwork.
 ---
 
 # groundwork-security: threat model
@@ -46,7 +46,7 @@ Work section by section through the template. Keep the numbered sections and hea
 3. **Trust boundaries.** Draw the Mermaid diagram so it matches ARCHITECTURE.md exactly: same component names. State plainly that the browser or mobile app is untrusted.
 4. **Threats.** Walk each core user flow from DESIGN.md through STRIDE. Write 8 to 15 rows, each specific to this app ("a signed-in student changes the `room_id` in the booking request to book a room in another faculty"), not generic ("hackers attack the server"). Give each an id `THR-01`, `THR-02` and so on. Rate likelihood and impact Low, Medium or High and use the matrix in the template for Risk. Every row needs:
    - a mitigation a developer could implement in an afternoon, and
-   - the baseline id(s) it satisfies (`SB-xx`), plus the vibeguard rule id where one exists.
+   - the baseline id(s) it satisfies (`SB-xx`), plus the vibepatrol rule id where one exists.
    Always include, when relevant: a secret leaking to the browser (SB-01, SB-02, SB-22), a table readable by anyone (SB-10), IDOR by changing an id (SB-13), unvalidated input (SB-14), and a bot running up paid API costs (SB-21, SB-23).
 5. **Authentication.** Recommend the managed provider named in ARCHITECTURE.md. Name exact sign-in methods, session handling, email verification and account deletion.
 6. **Authorisation.** One row per entity: who can read, create, update, delete. Say where it is enforced. For Supabase, write the actual RLS statements for the two most important tables as a code block under the table, and require RLS on every table in the same migration that creates it. For other databases, say which server middleware or query filter enforces it.
@@ -58,13 +58,13 @@ Work section by section through the template. Keep the numbered sections and hea
 
 Remove every `<!-- guidance -->` comment and fill or delete every `{{placeholder}}`. At Beginner level keep the "Why pros do this" note and add one plain-English sentence under any table a beginner might not understand. At Experienced level, delete the "Why pros do this" note.
 
-## Recommend vibeguard
+## Recommend vibepatrol
 
 Close the document's section 13 and your chat summary with this, adapted to the project:
 
-> Once there is code, run `npx vibeguard` in the project folder. It is a free, offline scanner for the exact mistakes above (leaked keys, tables without RLS, AI keys in the browser) and explains each finding in plain English. The scaffold phase adds it to CI so every pull request is checked.
+> Once there is code, run `npx vibepatrol` in the project folder. It is a free, offline scanner for the exact mistakes above (leaked keys, tables without RLS, AI keys in the browser) and explains each finding in plain English. The scaffold phase adds it to CI so every pull request is checked.
 
-Do not claim vibeguard makes the app secure. It catches common mistakes; the threat model covers the rest.
+Do not claim vibepatrol makes the app secure. It catches common mistakes; the threat model covers the rest.
 
 ## Keep everything consistent
 

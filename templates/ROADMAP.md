@@ -49,7 +49,7 @@ flowchart LR
 **Exit criteria**
 
 - [ ] The app is live at {{production URL}} and loads over HTTPS.
-- [ ] CI runs install, lint, typecheck, test, build and the vibeguard scan on every pull request, and is green on `main`.
+- [ ] CI runs install, lint, typecheck, test, build and the vibepatrol scan on every pull request, and is green on `main`.
 - [ ] Every pull request gets a preview deploy.
 - [ ] Secrets are in the host's env settings, not in the repo. `.env.example` is up to date.
 - [ ] Every security baseline item tagged M0 is Done or N/A with a reason.

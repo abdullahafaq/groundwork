@@ -10,7 +10,7 @@ and when), and one shared resource that people will compete for (six pods). The 
 a student reading or changing data that is not theirs by calling the Supabase API directly, one person hoarding the pods, the
 service role key leaking, and someone outside the university getting in. The plan: Row Level Security and column grants on every
 table, booking rules enforced inside Postgres, a sign-up rule that only admits student emails, one tightly fenced use of the
-service role key, and vibeguard in CI to catch the common mistakes on every pull request.
+service role key, and vibepatrol in CI to catch the common mistakes on every pull request.
 
 A threat model is a structured list of "what could go wrong, how likely is it, and what stops it". This one uses STRIDE, a
 checklist of six kinds of threat: **S**poofing (pretending to be someone), **T**ampering (changing data you should not),
@@ -96,12 +96,12 @@ L = likelihood, I = impact (Low, Medium, High). Risk combines them. Baseline ids
 | THR-05 | E | A student inserts a booking, enrolment or membership with another student's `user_id`. | Bookings, enrolments | M | H | High | `user_id` defaults to `auth.uid()`, students have no insert grant on that column, and every insert policy also checks `user_id = auth.uid()`. | SB-13 | Planned |
 | THR-06 | R | A host says "I never cancelled that" or "I booked it first". | Bookings | L | L | Low | Bookings are never deleted by students, only marked cancelled; `created_at` is set by the database. Supabase Auth keeps sign-in logs. `cancelled_at` arrives with reporting in M2. | SB-30 | Accepted for v1 |
 | THR-07 | I | A student reads private bookings, or lists who is enrolled on a course, by querying tables directly. | Bookings, enrolments | H | M | High | Enrolments: own rows only. Bookings: own, joined, or open on a course you are enrolled on. Pod grid uses `room_busy_slots`, which returns times only, no ids. | SB-10, SB-29 | Planned |
-| THR-08 | I | The service role key leaks (committed, pasted into a `NEXT_PUBLIC_` variable, or imported into browser code). | All data | M | H | High | Read only in `src/server/supabase/admin.ts`, which imports `server-only`; vibeguard `VG001`, `VG002`, `VG006` in CI; GitHub push protection; rotation runbook in INFRA.md. | SB-01, SB-02, SB-05, SB-11, SB-28 | Planned |
+| THR-08 | I | The service role key leaks (committed, pasted into a `NEXT_PUBLIC_` variable, or imported into browser code). | All data | M | H | High | Read only in `src/server/supabase/admin.ts`, which imports `server-only`; vibepatrol `VP001`, `VP002`, `VP006` in CI; GitHub push protection; rotation runbook in INFRA.md. | SB-01, SB-02, SB-05, SB-11, SB-28 | Planned |
 | THR-09 | I | Emails, names or notes end up in logs or error reports, which more people and services can read. | Emails, notes | M | M | Medium | Log user ids, never emails or notes. Sentry set up without default personal data. Server action errors log the error code, not the input. | SB-30 | Planned |
 | THR-10 | D | One student (or a few) hoard the best evening slots. | Pod availability | H | M | High | Max 2 upcoming bookings, max 2 hours each, max 7 days ahead, enforced in the database with a per-student lock. Check-in and auto-release for no-shows in M2 (US-09). | SB-14 | Planned |
 | THR-11 | D | Someone floods the sign-in form: spamming a student's inbox or using up our daily email allowance so nobody can sign in. | Sign-in | M | M | Medium | Only student-domain addresses get emails; Supabase Auth email rate limits; Resend's daily cap bounds the damage to "no new sign-ins until tomorrow". Add a Vercel firewall rate-limit rule if it happens. | SB-09, SB-21 | Planned |
 | THR-12 | E | A `security definer` helper is abused: called from the API, or tricked through `search_path` into reading a look-alike table. | All data | L | H | Medium | Helpers live in the `private` schema, which the API does not expose; every function sets `search_path = ''` and uses schema-qualified names; `anon` cannot execute public functions. | SB-10 | Planned |
-| THR-13 | T | A display name or session note contains a script (cross-site scripting). | Other students' sessions | M | M | Medium | React renders them as text; no `dangerouslySetInnerHTML` anywhere (vibeguard `VG010`); length limits in Zod and in the database. | SB-14, SB-16 | Planned |
+| THR-13 | T | A display name or session note contains a script (cross-site scripting). | Other students' sessions | M | M | Medium | React renders them as text; no `dangerouslySetInnerHTML` anywhere (vibepatrol `VP010`); length limits in Zod and in the database. | SB-14, SB-16 | Planned |
 | THR-14 | T | Another website tricks a signed-in student's browser into posting to a server action (CSRF). | Bookings | L | M | Low | Next.js only accepts server action posts whose `Origin` matches the host; cookies are SameSite=Lax. | SB-08 | Planned |
 
 ## 6. Authentication plan
@@ -571,7 +571,7 @@ as a test student by setting the JWT claims, then tries something.
 Rules for this project:
 
 1. Secrets are only ever read on the server, from environment variables.
-2. Nothing secret goes behind a public prefix (`NEXT_PUBLIC_` and friends). vibeguard `VG002` blocks this in CI.
+2. Nothing secret goes behind a public prefix (`NEXT_PUBLIC_` and friends). vibepatrol `VP002` blocks this in CI.
 3. `.env.example` lists every variable name with no real values, and is the only env file in git.
 4. The service role key is read in one file, `src/server/supabase/admin.ts`, which starts with `import "server-only"` so the
    build fails if browser code ever imports it.
@@ -638,8 +638,8 @@ StudyBuddy calls no paid per-request API except email. Provider caps are in [INF
 
 - **Dependencies:** `package-lock.json` committed; CI installs with `npm ci`; Dependabot opens update pull requests weekly for npm
   packages and GitHub Actions. Security updates are merged within a week.
-- **Automated safety scan:** [vibeguard](https://github.com/abdullahafaq/vibeguard) runs in CI with
-  `npx --yes vibeguard@latest --fail-on high` and blocks merges on high or critical findings.
+- **Automated safety scan:** [vibepatrol](https://github.com/abdullahafaq/vibepatrol) runs in CI with
+  `npx --yes vibepatrol@latest --fail-on high` and blocks merges on high or critical findings.
 - **We log:** request ids, user ids (UUIDs), action names, Postgres error codes, slow queries.
 - **We never log:** emails, display names, session notes, tokens, cookies, keys, full request bodies.
 - **Backups:** daily Supabase backups on the Pro plan from the pilot onwards, plus a restore drill before launch. Details and
@@ -652,12 +652,12 @@ Copied from the groundwork security baseline. Every item is either planned in a 
 
 **Secrets and configuration**
 
-- [ ] **SB-01** No secrets in source code. *Planned:* M0.2. *vibeguard:* `VG001`. **M0**
-- [ ] **SB-02** No secret behind a public prefix. Only the Supabase URL, publishable key and Sentry DSN are public. *Planned:* M0.2. *vibeguard:* `VG002`. **M0**
-- [ ] **SB-03** `.env` files git-ignored, `.env.example` committed. *Done by the scaffold; verified in M0.2.* *vibeguard:* `VG003`, `VG011`. **M0**
-- [ ] **SB-04** No key files in the repo. *Planned:* M0.6 (vibeguard in CI). *vibeguard:* `VG014`. **M0**
+- [ ] **SB-01** No secrets in source code. *Planned:* M0.2. *vibepatrol:* `VP001`. **M0**
+- [ ] **SB-02** No secret behind a public prefix. Only the Supabase URL, publishable key and Sentry DSN are public. *Planned:* M0.2. *vibepatrol:* `VP002`. **M0**
+- [ ] **SB-03** `.env` files git-ignored, `.env.example` committed. *Done by the scaffold; verified in M0.2.* *vibepatrol:* `VP003`, `VP011`. **M0**
+- [ ] **SB-04** No key files in the repo. *Planned:* M0.6 (vibepatrol in CI). *vibepatrol:* `VP014`. **M0**
 - [ ] **SB-05** Separate secrets per environment; preview never gets production keys. *Planned:* M0.2. **M0**
-- **SB-06** Auth and session secrets are long and random. *N/A:* Supabase Auth signs sessions; StudyBuddy holds no session secret of its own. *vibeguard:* `VG012` still runs.
+- **SB-06** Auth and session secrets are long and random. *N/A:* Supabase Auth signs sessions; StudyBuddy holds no session secret of its own. *vibepatrol:* `VP012` still runs.
 
 **Authentication**
 
@@ -667,28 +667,28 @@ Copied from the groundwork security baseline. Every item is either planned in a 
 
 **Authorisation and data access**
 
-- [ ] **SB-10** RLS enabled on every table with explicit policies (section 7). *Planned:* M0.4. *vibeguard:* `VG005`. **M0**
-- [ ] **SB-11** Service role key only in Vercel's server env (M0.2) and read only in `src/server/supabase/admin.ts` (M1.7). *vibeguard:* `VG006`. **M0**
-- **SB-12** Firebase rules deny by default. *N/A:* no Firebase. *vibeguard:* `VG007` still runs.
+- [ ] **SB-10** RLS enabled on every table with explicit policies (section 7). *Planned:* M0.4. *vibepatrol:* `VP005`. **M0**
+- [ ] **SB-11** Service role key only in Vercel's server env (M0.2) and read only in `src/server/supabase/admin.ts` (M1.7). *vibepatrol:* `VP006`. **M0**
+- **SB-12** Firebase rules deny by default. *N/A:* no Firebase. *vibepatrol:* `VP007` still runs.
 - [ ] **SB-13** Authorisation checked on the server for every request (RLS, plus pgTAP tests for IDOR cases in section 7.6). *Planned:* M0.4.
 
 **Input and output**
 
 - [ ] **SB-14** All input validated on the server with Zod, backed by database constraints. *Planned:* M1.1 to M1.7, each action.
-- [ ] **SB-15** Queries parameterised: all access goes through supabase-js and SQL functions; no SQL strings built in app code. *Planned:* every task. *vibeguard:* `VG009`.
-- [ ] **SB-16** No untrusted content rendered as HTML. *Planned:* every UI task. *vibeguard:* `VG010`.
+- [ ] **SB-15** Queries parameterised: all access goes through supabase-js and SQL functions; no SQL strings built in app code. *Planned:* every task. *vibepatrol:* `VP009`.
+- [ ] **SB-16** No untrusted content rendered as HTML. *Planned:* every UI task. *vibepatrol:* `VP010`.
 - **SB-17** File uploads restricted. *N/A:* no uploads in v1.
 
 **Web and API**
 
-- [ ] **SB-18** CORS only for our own origins. *Planned:* StudyBuddy sets no CORS headers and has no public API. *vibeguard:* `VG008`.
-- [ ] **SB-19** Debug off in production; generic error pages. *Planned:* M0.1 (`error.tsx` and `not-found.tsx`). *vibeguard:* `VG013`. **M0**
+- [ ] **SB-18** CORS only for our own origins. *Planned:* StudyBuddy sets no CORS headers and has no public API. *vibepatrol:* `VP008`.
+- [ ] **SB-19** Debug off in production; generic error pages. *Planned:* M0.1 (`error.tsx` and `not-found.tsx`). *vibepatrol:* `VP013`. **M0**
 - [ ] **SB-20** HTTPS and security headers (HSTS, `nosniff`, `Referrer-Policy`, `frame-ancestors 'none'`) in `next.config`. *Planned:* M0.1. CSP added in M2.
 - [ ] **SB-21** Public endpoints rate limited: sign-in via Supabase Auth limits; firewall rule if needed. *Planned:* M0.7.
 
 **AI and paid APIs**
 
-- **SB-22** Model calls only on the server. *N/A:* no AI features. *vibeguard:* `VG004` still runs.
+- **SB-22** Model calls only on the server. *N/A:* no AI features. *vibepatrol:* `VP004` still runs.
 - [ ] **SB-23** Spend capped twice. No AI; email is the only per-use cost: Resend free tier hard limit while free, Supabase spend cap on from Pro. *Planned:* M0.7 and M3.
 - **SB-24** Model output treated as untrusted. *N/A:* no AI features.
 
@@ -696,7 +696,7 @@ Copied from the groundwork security baseline. Every item is either planned in a 
 
 - [ ] **SB-25** Lockfile committed, CI uses `npm ci`. *Done by the scaffold; verified in M0.6.* **M0**
 - [ ] **SB-26** Dependabot weekly for npm and GitHub Actions. *Planned:* M0.6.
-- [ ] **SB-27** vibeguard in CI; `main` protected (pull requests with green checks). *Planned:* M0.6. **M0**
+- [ ] **SB-27** vibepatrol in CI; `main` protected (pull requests with green checks). *Planned:* M0.6. **M0**
 - [ ] **SB-28** GitHub secret scanning and push protection on. *Planned:* M0.6.
 
 **Data and privacy**

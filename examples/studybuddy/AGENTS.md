@@ -48,7 +48,7 @@ the app talks to the database as the signed-in student and lets the database say
 | Typecheck             | `npm run typecheck`                              |
 | Format                | `npm run format`                                 |
 | Build                 | `npm run build`                                  |
-| Safety scan           | `npx --yes vibeguard@latest --fail-on high`      |
+| Safety scan           | `npx --yes vibepatrol@latest --fail-on high`      |
 
 Local sign-in emails do not leave your machine: open the mail viewer URL that `supabase status` prints.
 

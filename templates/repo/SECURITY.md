@@ -46,6 +46,6 @@ We will keep you updated and will not take legal action against good-faith resea
 ## How we keep things safe
 
 - Secrets live in environment variables and the host's secret store, never in the code.
-- Every pull request is checked by CI, including a [vibeguard](https://github.com/abdullahafaq/vibeguard) scan for leaked keys and unsafe configuration.
+- Every pull request is checked by CI, including a [vibepatrol](https://github.com/abdullahafaq/vibepatrol) scan for leaked keys and unsafe configuration.
 - Dependencies are kept up to date automatically.
 - Our threat model lives in [`docs/security/THREAT-MODEL.md`](docs/security/THREAT-MODEL.md).

@@ -52,7 +52,7 @@ Rules:
 ```mermaid
 flowchart LR
   A[Push a branch] --> B[Open a pull request]
-  B --> C{CI: install, lint,<br/>typecheck, test, build,<br/>vibeguard scan}
+  B --> C{CI: install, lint,<br/>typecheck, test, build,<br/>vibepatrol scan}
   C -- fails --> A
   C -- passes --> D[Preview deploy]
   D --> E[Review the preview]
@@ -68,7 +68,7 @@ flowchart LR
 | Typecheck | `{{typecheck_command}}` | Yes |
 | Test | `{{test_command}}` | Yes |
 | Build | `{{build_command}}` | Yes |
-| Safety scan | `npx --yes vibeguard@latest --fail-on high` | Yes |
+| Safety scan | `npx --yes vibepatrol@latest --fail-on high` | Yes |
 | Preview deploy | {{host}} | No, but review it |
 | Production deploy | {{host}}, on merge to `main` | n/a |
 
@@ -158,8 +158,8 @@ Set an alert at 50% and a cap (or alert) at 100% of what you are willing to lose
 
 1. **Rotate first.** Create a new key at the provider, update it in {{host}} env vars for every environment, redeploy, then revoke the old key.
 2. Check the provider's usage page for activity you did not cause.
-3. Remove the key from the code. If it was committed, follow [I leaked a key](https://github.com/abdullahafaq/vibeguard/blob/main/docs/I-LEAKED-A-KEY.md) to clean history. Rotating matters more than cleaning: assume anything that reached GitHub has been copied.
-4. Add a check so it cannot happen again (`npx vibeguard` runs in CI already).
+3. Remove the key from the code. If it was committed, follow [I leaked a key](https://github.com/abdullahafaq/vibepatrol/blob/main/docs/I-LEAKED-A-KEY.md) to clean history. Rotating matters more than cleaning: assume anything that reached GitHub has been copied.
+4. Add a check so it cannot happen again (`npx vibepatrol` runs in CI already).
 
 ### Restore the database
 

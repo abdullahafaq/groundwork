@@ -95,7 +95,7 @@ project, apart from `AGENTS.md` and `CLAUDE.md`. In a real run you would also ge
 - The Next.js app from the official generator, with TypeScript, Tailwind CSS and ESLint.
 - `README.md` for StudyBuddy itself, `LICENSE` (MIT, as chosen), `.gitignore`, `.editorconfig` and `.env.example`.
 - Prettier, Vitest and one passing example test, with `lint`, `typecheck`, `test` and `format` scripts.
-- `.github/workflows/ci.yml` (install, lint, typecheck, test, build and the vibeguard scan), a pull request template, bug and
+- `.github/workflows/ci.yml` (install, lint, typecheck, test, build and the vibepatrol scan), a pull request template, bug and
   feature issue forms, `CONTRIBUTING.md` and `SECURITY.md`.
 
 The roadmap then adds the rest step by step: Supabase config and migrations (M0.2 to M0.4), the deploy pipeline and

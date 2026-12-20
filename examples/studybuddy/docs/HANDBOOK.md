@@ -28,7 +28,7 @@ If you are new to this project (human or AI agent), read in this order:
 | 3 | Stack    | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) and [architecture/adr/](architecture/adr/) | Approved | 2026-12-20 | Next.js, Supabase, Vercel; ADRs 0001 to 0003 |
 | 4 | Security | [security/THREAT-MODEL.md](security/THREAT-MODEL.md) | Approved | 2026-12-20 | 14 threats; full RLS in SQL; baseline mapped to tasks |
 | 5 | Infra    | [infra/INFRA.md](infra/INFRA.md)           | Approved    | 2026-12-20   | Free until the pilot, then about $26 a month |
-| 6 | Scaffold | Repo files, [../AGENTS.md](../AGENTS.md), [../CLAUDE.md](../CLAUDE.md) | Approved | 2026-12-20 | Next.js app with lint, typecheck, Vitest, CI and vibeguard |
+| 6 | Scaffold | Repo files, [../AGENTS.md](../AGENTS.md), [../CLAUDE.md](../CLAUDE.md) | Approved | 2026-12-20 | Next.js app with lint, typecheck, Vitest, CI and vibepatrol |
 | 7 | Plan     | [roadmap/ROADMAP.md](roadmap/ROADMAP.md)   | Approved    | 2026-12-20   | 15 tasks across M0 and M1; issues not created yet |
 
 **Status key:** Not started (nothing written yet) · Draft (written, waiting for your review) · Approved (you signed it off) ·

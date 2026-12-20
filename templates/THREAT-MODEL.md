@@ -40,10 +40,10 @@ Worked mini example (a recipe-sharing app with Supabase):
 
   | ID     | STRIDE | Threat                                                      | Asset           | L | I | Risk   | Mitigation                                             | Baseline       |
   |--------|--------|-------------------------------------------------------------|-----------------|---|---|--------|--------------------------------------------------------|----------------|
-  | THR-01 | I      | A visitor reads private recipes by querying the table directly | Private recipes | H | M | High   | RLS on recipes: select only where is_public or owner   | SB-10 (VG005)  |
+  | THR-01 | I      | A visitor reads private recipes by querying the table directly | Private recipes | H | M | High   | RLS on recipes: select only where is_public or owner   | SB-10 (VP005)  |
   | THR-02 | T      | A user edits someone else's recipe by changing the id        | Recipes         | M | M | Medium | RLS update policy: auth.uid() = owner_id               | SB-10, SB-13   |
   | THR-03 | D      | A bot spams "generate recipe" and runs up the AI bill        | Money           | H | H | High   | 20 generations per user per day, max_tokens 800, provider spend limit $20 | SB-21, SB-23 |
-  | THR-04 | I      | The Anthropic key ends up in the browser bundle              | API key         | M | H | High   | Key only in server env, call model from a server route | SB-01, SB-22 (VG001, VG004) |
+  | THR-04 | I      | The Anthropic key ends up in the browser bundle              | API key         | M | H | High   | Key only in server env, call model from a server route | SB-01, SB-22 (VP001, VP004) |
 
 Notice: every threat has a concrete mitigation and a baseline id. "Be careful" is not a mitigation.
 -->
@@ -191,7 +191,7 @@ Rules for this project:
 ## 13. Dependencies, logging and backups
 
 - **Dependencies:** lockfile committed, CI installs with `{{npm ci / uv sync --locked}}`, {{Dependabot / Renovate}} opens update pull requests weekly.
-- **Automated safety scan:** [vibeguard](https://github.com/abdullahafaq/vibeguard) runs in CI with `npx --yes vibeguard@latest --fail-on high` and blocks merges on high or critical findings.
+- **Automated safety scan:** [vibepatrol](https://github.com/abdullahafaq/vibepatrol) runs in CI with `npx --yes vibepatrol@latest --fail-on high` and blocks merges on high or critical findings.
 - **We log:** {{request ids, user ids, errors, slow queries}}
 - **We never log:** passwords, tokens, API keys, full request bodies, the content of private messages.
 - **Backups:** {{summary; details and the restore test live in INFRA.md}}

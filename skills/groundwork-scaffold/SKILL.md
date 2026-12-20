@@ -1,6 +1,6 @@
 ---
 name: groundwork-scaffold
-description: Use when a project's stack is decided (docs/architecture/ARCHITECTURE.md exists) and the repository needs setting up properly before any feature work, or when the user asks to set up a repo "the professional way". Runs phase 6 of groundwork. Asks before running any installer, prefers the stack's official generator, then layers the professional files on top, including README, LICENSE, .gitignore, .env.example, .editorconfig, lint, format and test setup with one passing test, a GitHub Actions CI workflow with a vibeguard safety scan, PR and issue templates, CONTRIBUTING.md, SECURITY.md, Dependabot, AGENTS.md and CLAUDE.md. Finishes with install, dev, test and lint commands that actually run. Never writes feature code.
+description: Use when a project's stack is decided (docs/architecture/ARCHITECTURE.md exists) and the repository needs setting up properly before any feature work, or when the user asks to set up a repo "the professional way". Runs phase 6 of groundwork. Asks before running any installer, prefers the stack's official generator, then layers the professional files on top, including README, LICENSE, .gitignore, .env.example, .editorconfig, lint, format and test setup with one passing test, a GitHub Actions CI workflow with a vibepatrol safety scan, PR and issue templates, CONTRIBUTING.md, SECURITY.md, Dependabot, AGENTS.md and CLAUDE.md. Finishes with install, dev, test and lint commands that actually run. Never writes feature code.
 ---
 
 # groundwork-scaffold: set up the repo
@@ -69,7 +69,7 @@ Fill every `{{placeholder}}` with real values from the docs. Leave GitHub Action
 | `templates/repo/gitignore-node` or `templates/repo/gitignore-python` | `.gitignore` | Merge with the generator's file: keep its lines, add missing ones. `.env` and `.env.*` must be ignored, `.env.example` must not. |
 | `templates/repo/env.example` | `.env.example` | Replace the examples with exactly the variables in the threat model's secrets plan. Names only, no values. Public prefixes only on values that are safe in a browser. |
 | `templates/repo/editorconfig` | `.editorconfig` | As is. |
-| `templates/repo/ci-node.yml` or `templates/repo/ci-python.yml` | `.github/workflows/ci.yml` | Adjust commands to the package manager. Keep the vibeguard job unchanged. For other languages (Go, Godot), write the same two-job shape by hand. |
+| `templates/repo/ci-node.yml` or `templates/repo/ci-python.yml` | `.github/workflows/ci.yml` | Adjust commands to the package manager. Keep the vibepatrol job unchanged. For other languages (Go, Godot), write the same two-job shape by hand. |
 | `templates/repo/PULL_REQUEST_TEMPLATE.md` | `.github/PULL_REQUEST_TEMPLATE.md` | As is. |
 | `templates/repo/ISSUE_bug.yml` | `.github/ISSUE_TEMPLATE/bug.yml` | As is. |
 | `templates/repo/ISSUE_feature.yml` | `.github/ISSUE_TEMPLATE/feature.yml` | As is. |
@@ -93,21 +93,21 @@ Use the stack defaults unless the generator already set something up (keep what 
 - **One passing example test** that proves the test setup works without testing features: for an API, a `/health` route returning `{"status": "ok"}` and a test for it; for a web app, a tiny utility (for example `siteConfig` holding the app name from the PRD) and a test for it.
 - **The build must pass without real secrets**, because CI has none. Do not read required environment variables at import time in a way that throws during `build`.
 
-## Step 5: vibeguard
+## Step 5: vibepatrol
 
-The CI workflow already runs `npx --yes vibeguard@latest --fail-on high`. Also offer, and only add if the user says yes, a local pre-commit hook at `.git/hooks/pre-commit`:
+The CI workflow already runs `npx --yes vibepatrol@latest --fail-on high`. Also offer, and only add if the user says yes, a local pre-commit hook at `.git/hooks/pre-commit`:
 
 ```sh
 #!/bin/sh
-# Stops the commit if vibeguard finds a high or critical problem.
-npx --yes vibeguard@latest --fail-on high --quiet
+# Stops the commit if vibepatrol finds a high or critical problem.
+npx --yes vibepatrol@latest --fail-on high --quiet
 ```
 
 Make it executable with `chmod +x .git/hooks/pre-commit`. Explain that files in `.git/hooks` are local to this machine and not shared through git.
 
 ## Step 6: Prove it runs
 
-Run, in order, and show the result of each: install, lint, typecheck, test, build, then `npx --yes vibeguard@latest`. Briefly start the dev server, confirm it serves (for example with `curl -I http://localhost:3000`), then stop it. If something fails, fix the setup (config, scripts, the example test) and run it again. Do not finish with a failing command, and do not hide a failure: if one cannot be fixed here, say exactly what fails and why.
+Run, in order, and show the result of each: install, lint, typecheck, test, build, then `npx --yes vibepatrol@latest`. Briefly start the dev server, confirm it serves (for example with `curl -I http://localhost:3000`), then stop it. If something fails, fix the setup (config, scripts, the example test) and run it again. Do not finish with a failing command, and do not hide a failure: if one cannot be fixed here, say exactly what fails and why.
 
 If the user chose "files only" or "run them yourself", you cannot verify this; say so and list the commands for them.
 
@@ -119,9 +119,9 @@ In the user's project, new or merged: `README.md`, `LICENSE` (unless none was ch
 
 - [ ] Nothing was installed or generated without the user's go-ahead, and no existing file was overwritten without asking.
 - [ ] Install, lint, typecheck, test and build all pass locally (or the user was told exactly which commands to run).
-- [ ] `npx --yes vibeguard@latest` reports no high or critical findings.
+- [ ] `npx --yes vibepatrol@latest` reports no high or critical findings.
 - [ ] `.env` files are ignored, `.env.example` lists every variable with no values, and no secret is in any file.
-- [ ] `.github/workflows/ci.yml` runs the same commands as `AGENTS.md`, plus the vibeguard job.
+- [ ] `.github/workflows/ci.yml` runs the same commands as `AGENTS.md`, plus the vibepatrol job.
 - [ ] `AGENTS.md` and `README.md` contain real values: no `{{placeholder}}` left anywhere.
 - [ ] The stack in `package.json` or `pyproject.toml` matches ARCHITECTURE.md.
 - [ ] No feature code was written.

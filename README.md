@@ -112,7 +112,7 @@ your-project/
 ├── .env.example, .gitignore, .editorconfig
 ├── lint, format and test config for your stack (with one passing test)
 ├── .github/
-│   ├── workflows/ci.yml          install, lint, typecheck, test, build, vibeguard
+│   ├── workflows/ci.yml          install, lint, typecheck, test, build, vibepatrol
 │   ├── dependabot.yml            weekly dependency updates
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── ISSUE_TEMPLATE/           bug.yml, feature.yml
@@ -167,15 +167,15 @@ The skills follow the open [Agent Skills](https://agentskills.io) format (a fold
 
 Step-by-step setup for each is in [Other agents](docs/OTHER-AGENTS.md).
 
-## Pairs with vibeguard
+## Pairs with vibepatrol
 
-[vibeguard](https://github.com/abdullahafaq/vibeguard) is my other project: a beginner-friendly safety scanner for AI-built apps that catches things like leaked keys before they hit GitHub. groundwork's threat model recommends it, and the scaffold phase adds it as a step in your CI:
+[vibepatrol](https://github.com/abdullahafaq/vibepatrol) is my other project: a beginner-friendly safety scanner for AI-built apps that catches things like leaked keys before they hit GitHub. groundwork's threat model recommends it, and the scaffold phase adds it as a step in your CI:
 
 ```
-npx --yes vibeguard@latest --fail-on high
+npx --yes vibepatrol@latest --fail-on high
 ```
 
-groundwork helps you start safe. vibeguard helps you stay that way.
+groundwork helps you start safe. vibepatrol helps you stay that way.
 
 ## Docs
 
